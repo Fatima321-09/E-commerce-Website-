@@ -3,8 +3,8 @@ const { isObjectIdOrHexString } = require("mongoose");
 const Order = require("../models/Order");
 const Product = require("../models/Products");
 const { protect, admin } = require("../middleware/authMiddleware");
-const { calculateCartTotals, getPromoPercentage } = require("../utils/orderPricing.mjs");
-const { orderStatuses, paymentMethod } = require("../utils/orderRules.mjs");
+const { calculateCartTotals, getPromoPercentage } = require("../utils/orderPricing");
+const { orderStatuses, paymentMethod } = require("../utils/orderRules");
 
 const router = express.Router();
 const latestFirst = { createdAt: -1, _id: -1 };
