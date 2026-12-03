@@ -1,10 +1,11 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
 import { toast } from "sonner";
+import orderPricing from "../../../denim-hub-server/utils/orderPricing.js";
 
 const CartContext = createContext(null);
 
-export { calculateCartTotals, getPromoPercentage } from "../../../denim-hub-server/utils/orderPricing.mjs";
+export const { calculateCartTotals, getPromoPercentage } = orderPricing;
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
