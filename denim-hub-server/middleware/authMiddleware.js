@@ -3,10 +3,7 @@ const User = require("../models/User");
 
 // @desc Verify User Session via Cookie
 const protect = async (req, res, next) => {
-  let token;
-
-  // 1. Look for the token in the cookies instead of headers
-  token = req.cookies.token;
+  const token = req.cookies.token;
 
   if (token) {
     try {
@@ -16,6 +13,9 @@ const protect = async (req, res, next) => {
       // 3. Attach user to request (excluding password)
       req.user = await User.findById(decoded.id).select("-password");
 
+      if (!req.user) {
+        return res.status(401).json({ message: "Not authorized, account no longer exists" });
+      }
       next();
     } catch (error) {
       // Token exists but is invalid or expired

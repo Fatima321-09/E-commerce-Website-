@@ -1,16 +1,21 @@
 import React, { useState, useEffect } from "react";
+import FormField from "../components/FormField";
+import OrderList from "../components/OrderList";
+import { toast } from "sonner";
 import {
   fetchProducts,
   addProduct as uploadToDb,
   deleteProduct as deleteFromDb,
 } from "../../api/productAp"; // API helpers
-import { useUser } from "../context/UserContext";
+import { useCatalog } from "../context/CatalogContext";
+import { useUser } from "../context/Usercontext";
 
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
+  const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(true);
-  const [ordersSent] = useState(128); // Mock metric
   const { logout } = useUser();
+  const { setProducts: updateCatalog } = useCatalog();
   const [newProduct, setNewProduct] = useState({
     name: "",
     price: "",
@@ -30,7 +35,7 @@ export default function AdminDashboard() {
         const { data } = await fetchProducts();
         setProducts(data);
       } catch (err) {
-        console.error("Failed to sync with registry", err);
+        toast.error("The catalog could not be loaded.", { id: "catalog-load" });
       } finally {
         setLoading(false);
       }
@@ -41,6 +46,7 @@ export default function AdminDashboard() {
   // 2. SEND NEW PRODUCT TO MONGODB
 const handleSubmit = async (e) => {
   e.preventDefault();
+  setFormError("");
 
   const productToUpload = {
     name: newProduct.name,
@@ -53,14 +59,15 @@ const handleSubmit = async (e) => {
     stock: parseInt(newProduct.stock),
     // Clean up the size array
     sizes: newProduct.sizes
-      ? newProduct.sizes.split(",").map((s) => s.trim())
+      ? newProduct.sizes.split(",").map((s) => s.trim()).filter(Boolean)
       : [],
   };
 
   try {
     // Logic for sending to MongoDB
     const { data } = await uploadToDb(productToUpload);
-    setProducts([data, ...products]);
+    setProducts((current) => [data, ...current]);
+    updateCatalog((current) => [data, ...current]);
 
     // Reset Form Protocol
     setNewProduct({
@@ -75,10 +82,12 @@ const handleSubmit = async (e) => {
       description: "Premium denim archive piece.",
     });
 
-    alert("PRODUCT ARCHIVED SUCCESSFULLY");
+    toast.success("Product added to the catalog.");
   } catch (err) {
     console.error("Mongoose Validation Error:", err.response?.data);
-    alert(err.response?.data?.message || "CHECK GENDER AND FIT SELECTIONS");
+    const message = err.response?.data?.message || "The product could not be added.";
+    setFormError(message);
+    toast.error(message);
   }
 };
 
@@ -87,151 +96,90 @@ const handleSubmit = async (e) => {
     if (window.confirm("CONFIRM TERMINATION OF ITEM?")) {
       try {
         await deleteFromDb(id);
-        setProducts(products.filter((item) => item._id !== id));
+        setProducts((current) => current.filter((item) => item._id !== id));
+        updateCatalog((current) => current.filter((item) => item._id !== id));
+        toast.success("Product removed from the catalog.");
       } catch (err) {
-        alert("TERMINATION FAILED");
+        toast.error("The product could not be removed.");
       }
     }
   };
 
+  const updateProduct = ({ target: { name, value } }) => {
+    setNewProduct((current) => ({ ...current, [name]: value }));
+  };
+
   if (loading)
     return (
-      <div className="bg-black text-white h-screen p-24">
+      <div className="bg-shop-page text-shop-ink h-screen p-24">
         SYNCING ADMIN CENTER...
       </div>
     );
 
   return (
-    <div className="min-h-screen bg-black text-white p-8 pt-24 font-['Inter']">
+    <div className="min-h-screen bg-shop-page text-shop-ink px-4 pb-10 pt-28 sm:px-8 font-['Inter']">
       <div className="flex items-center justify-between mb-8 pr-4">
-        <h1 className="text-4xl font-black italic border-b-2 border-red-600 inline-block">
+        <h1 className="text-4xl font-black italic border-b-2 border-shop-primary inline-block">
           ADMIN DASHBOARD
         </h1>
         <button
           onClick={logout}
-          className="text-[10px] font-black tracking-[0.3em] border border-zinc-800 px-6 py-3 hover:border-red-600 hover:text-red-600 transition-all"
+          className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all"
         >
           LOGOUT
         </button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        <div className="bg-[#111] p-6 border border-zinc-800">
-          <p className="text-zinc-500 text-[10px] tracking-[0.2em] mb-1">
+        <div className="bg-shop-panel rounded-lg p-6 border border-shop-line">
+          <p className="text-shop-muted text-xs tracking-[0.2em] mb-1">
             REGISTRY TOTAL
           </p>
           <p className="text-2xl font-bold">{products.length} ITEMS</p>
         </div>
-        <div className="bg-[#111] p-6 border border-zinc-800">
-          <p className="text-zinc-500 text-[10px] tracking-[0.2em] mb-1">
-            DISPATCHED UNITS
-          </p>
-          <p className="text-2xl font-bold text-red-600">{ordersSent}</p>
-        </div>
       </div>
 
-      <section className="bg-[#0f0f0f] border border-zinc-800 p-8 mb-12">
-        <h2 className="text-xs font-black tracking-[0.4em] mb-8 text-zinc-400">
+      <OrderList canManage />
+
+      <section className="bg-shop-panel rounded-lg rounded-lg border border-shop-line p-5 sm:p-8 mb-12">
+        <h2 className="text-xs font-black tracking-[0.4em] mb-8 text-shop-muted">
           NEW PRODUCT PROTOCOL
         </h2>
         <form
           onSubmit={handleSubmit}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6"
+          onChange={() => setFormError("")}
+          className="denim-form grid grid-cols-1 md:grid-cols-2 gap-6"
         >
-          {/* LEFT COLUMN: Name, Image, Price, Stock */}
-          <div className="space-y-4">
-            <input
-              required
-              placeholder="Product Name"
-              className="w-full bg-black border border-zinc-800 p-4 text-xs outline-none focus:border-red-600"
-              value={newProduct.name}
-              onChange={(e) =>
-                setNewProduct({ ...newProduct, name: e.target.value })
-              }
-            />
-            <input
-              required
-              placeholder="Image URL"
-              className="w-full bg-black border border-zinc-800 p-4 text-xs outline-none focus:border-red-600"
-              value={newProduct.image}
-              onChange={(e) =>
-                setNewProduct({ ...newProduct, image: e.target.value })
-              }
-            />
-            <div className="flex gap-4">
-              <input
-                required
-                type="number"
-                placeholder="Price"
-                className="w-1/2 bg-black border border-zinc-800 p-4 text-xs outline-none"
-                value={newProduct.price}
-                onChange={(e) =>
-                  setNewProduct({ ...newProduct, price: e.target.value })
-                }
-              />
-              <input
-                required
-                type="number"
-                placeholder="Stock"
-                className="w-1/2 bg-black border border-zinc-800 p-4 text-xs outline-none"
-                value={newProduct.stock}
-                onChange={(e) =>
-                  setNewProduct({ ...newProduct, stock: e.target.value })
-                }
-              />
+          {formError && <p role="alert" className="denim-field-error md:col-span-2">{formError}</p>}
+          <div className="space-y-5">
+            <FormField required name="name" label="Product name" value={newProduct.name} onChange={updateProduct} />
+            <FormField required name="image" label="Image URL" value={newProduct.image} onChange={updateProduct} />
+            <div className="grid grid-cols-2 gap-4">
+              <FormField required type="number" step="any" name="price" label="Price" value={newProduct.price} onChange={updateProduct} />
+              <FormField required type="number" name="stock" label="Stock" value={newProduct.stock} onChange={updateProduct} />
             </div>
           </div>
-
-          {/* RIGHT COLUMN: Sizes, Fit, Gender, Category */}
-          <div className="space-y-4">
-            <input
-              placeholder="Sizes (30, 32, 34)"
-              className="w-full bg-black border border-zinc-800 p-4 text-xs outline-none"
-              value={newProduct.sizes}
-              onChange={(e) =>
-                setNewProduct({ ...newProduct, sizes: e.target.value })
-              }
-            />
+          <div className="space-y-5">
+            <FormField name="sizes" label="Sizes" placeholder="30, 32, 34" value={newProduct.sizes} onChange={updateProduct} />
             <div className="grid grid-cols-2 gap-4">
-              <select
-                required
-                className="bg-black border border-zinc-800 p-4 text-xs text-zinc-400 outline-none"
-                value={newProduct.fit}
-                onChange={(e) =>
-                  setNewProduct({ ...newProduct, fit: e.target.value })
-                }
-              >
-                <option value="" disabled>Select Fit</option>
+              <FormField as="select" required name="fit" label="Fit" value={newProduct.fit} onChange={updateProduct}>
+                <option value="" disabled>Select fit</option>
                 <option value="Slim Fit">Slim Fit</option>
                 <option value="Oversized">Oversized</option>
                 <option value="Straight Leg">Straight Leg</option>
-              </select>
-              <select
-                required
-                className="bg-black border border-zinc-800 p-4 text-xs text-zinc-400 outline-none"
-                value={newProduct.gender}
-                onChange={(e) =>
-                  setNewProduct({ ...newProduct, gender: e.target.value })
-                }
-              >
-                <option value="" disabled>Select Gender</option>
+              </FormField>
+              <FormField as="select" required name="gender" label="Gender" value={newProduct.gender} onChange={updateProduct}>
+                <option value="" disabled>Select gender</option>
                 <option value="Men">Men</option>
                 <option value="Women">Women</option>
-              </select>
+              </FormField>
             </div>
-            <input
-              placeholder="Category (Jeans, Jackets)"
-              className="w-full bg-black border border-zinc-800 p-4 text-xs outline-none"
-              value={newProduct.category}
-              onChange={(e) =>
-                setNewProduct({ ...newProduct, category: e.target.value })
-              }
-            />
+            <FormField name="category" label="Category" placeholder="Jeans, Jackets" value={newProduct.category} onChange={updateProduct} />
           </div>
 
           {/* THE CENTERED POCKET BUTTON: Below both but between them */}
           <div className="md:col-span-2 flex justify-center -mt-2">
-            <button className="w-full md:w-1/3 bg-red-600 py-4 text-[10px] font-black tracking-[0.3em] hover:bg-white hover:text-black transition-all">
+            <button className="w-full md:w-1/3 bg-shop-primary py-4 text-xs font-black tracking-[0.3em] hover:bg-shop-panel hover:text-shop-ink transition-all">
               UPLOAD TO CATALOG
             </button>
           </div>
@@ -242,24 +190,24 @@ const handleSubmit = async (e) => {
         {products.map((p) => (
           <div
             key={p._id}
-            className="flex items-center justify-between bg-[#111] p-4 border border-zinc-900 group"
+            className="flex items-center justify-between bg-shop-panel rounded-lg p-4 border border-shop-line group"
           >
             <div className="flex items-center gap-4">
               <img
                 src={p.image}
                 alt=""
-                className="w-12 h-12 object-cover border border-zinc-800"
+                className="w-12 h-12 object-cover border border-shop-line"
               />
               <div>
                 <p className="text-sm font-bold">{p.name}</p>
-                <p className="text-[10px] text-zinc-500 uppercase">
+                <p className="text-xs text-shop-muted uppercase">
                   {p.fit} | {p.sizes?.join(", ")}
                 </p>
               </div>
             </div>
             <button
               onClick={() => terminateProduct(p._id)}
-              className="text-[12px] font-bold hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity"
+              className="text-xs font-bold rounded-md border border-shop-line px-3 py-2 text-shop-ink hover:bg-shop-raised"
             >
               TERMINATE
             </button>

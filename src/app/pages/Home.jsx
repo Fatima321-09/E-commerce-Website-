@@ -8,7 +8,7 @@ import { InstagramGrid } from "../components/sections/InstagramGrid";
 
 export default function Home() {
   return (
-    <div style={{ backgroundColor: "#0a0a0a" }}>
+    <div style={{ backgroundColor: "var(--color-shop-page)" }}>
       <HeroSection />
       <ShopByFit />
       <CampaignBanner />

@@ -21,13 +21,13 @@ export default class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       // You can render any custom fallback UI
       return (
-        <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center text-center px-6">
-          <h2 className="text-[#e31837] font-bold tracking-tighter text-3xl italic uppercase">
+        <div className="min-h-screen bg-shop-page flex flex-col items-center justify-center text-center px-6">
+          <h2 className="text-shop-ink font-bold tracking-tighter text-3xl italic uppercase">
             SYSTEM ERROR // ARCHIVE DISCONNECTED
           </h2>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 text-white/50 text-xs underline tracking-[0.2em] uppercase"
+            className="mt-4 text-shop-muted text-xs underline tracking-[0.2em] uppercase"
           >
             RETRY CONNECTION
           </button>

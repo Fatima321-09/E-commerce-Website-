@@ -1,0 +1,258 @@
+@theme static {
+  --color-shop-page: #1D2836;
+  --color-shop-panel: #28364A;
+  --color-shop-raised: #31435C;
+  --color-shop-chrome: #141E2A;
+  --color-shop-ink: #E9EEF4;
+  --color-shop-primary: #2E7FB8;
+  --color-shop-stitch: #D08A3E;
+  --color-shop-muted: #A9B8C6;
+  --color-shop-line: #3B4E66;
+  --color-shop-on-primary: #FFFFFF;
+}
+
+body {
+  background: var(--color-shop-page);
+  color: var(--color-shop-ink);
+  color-scheme: dark;
+}
+
+.denim-app {
+  --denim-field: var(--color-shop-panel);
+  --denim-border: var(--color-shop-line);
+  --denim-focus: var(--color-shop-muted);
+  --denim-text: var(--color-shop-ink);
+  --denim-error: var(--color-shop-ink);
+  color-scheme: dark;
+}
+
+.denim-navbar {
+  --denim-focus: var(--color-shop-ink);
+}
+
+.navbar-flyout {
+  --denim-focus: var(--color-shop-muted);
+}
+
+.denim-app :is(a, button):is(.shop-button, .bg-shop-primary) {
+  background: var(--color-shop-primary);
+  color: var(--color-shop-on-primary);
+}
+
+.denim-app :is(a, button):is(.shop-button, .bg-shop-primary):hover {
+  background: var(--color-shop-primary);
+  box-shadow: 0 0 0 1px var(--color-shop-muted);
+}
+
+.shop-badge {
+  border: 1px solid var(--color-shop-stitch);
+  background: var(--color-shop-stitch);
+  color: var(--color-shop-chrome);
+}
+
+.shop-choice {
+  border-color: var(--color-shop-line);
+  background: var(--color-shop-panel);
+  color: var(--color-shop-ink);
+}
+
+.shop-choice[aria-pressed="true"] {
+  border-color: var(--color-shop-primary);
+  background: var(--color-shop-primary);
+  color: var(--color-shop-on-primary);
+}
+
+.denim-app :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--denim-focus);
+  outline-offset: 3px;
+}
+
+.denim-form label:not(.payment-option),
+.denim-field label {
+  display: block;
+  color: var(--color-shop-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.denim-field {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+}
+
+.denim-app :is(.denim-form, .denim-field) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--denim-border);
+  border-radius: 0.375rem;
+  background-color: var(--denim-field);
+  color: var(--denim-text);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.denim-app .denim-form input.denim-password {
+  padding-right: 3.25rem;
+}
+
+.denim-app :is(input, textarea)::placeholder {
+  color: var(--color-shop-muted);
+}
+
+.denim-app :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--color-shop-stitch);
+}
+
+.denim-field-error {
+  color: var(--denim-error);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.denim-app :is(input[type="checkbox"], input[type="radio"]) {
+  accent-color: var(--color-shop-primary);
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--denim-border);
+  border-radius: 0.375rem;
+  background: var(--denim-field);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.payment-option:has(:checked) {
+  border-color: var(--denim-focus);
+  background: var(--color-shop-raised);
+}
+
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2.5rem;
+  border-radius: 0.375rem;
+}
+
+@media (min-width: 768px) {
+  .nav-action.nav-mobile-toggle {
+    display: none;
+  }
+}
+
+.nav-action:hover,
+.nav-action[aria-expanded="true"],
+.nav-action[aria-current="page"] {
+  background: var(--color-shop-raised);
+  color: var(--color-shop-ink);
+}
+
+.nav-action:disabled {
+  opacity: 0.5;
+}
+
+.nav-badge {
+  position: absolute;
+  top: 0;
+  right: -0.2rem;
+  min-width: 1.05rem;
+  padding: 0.1rem 0.25rem;
+  border-radius: 999px;
+  background: var(--color-shop-panel);
+  color: var(--color-shop-ink);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.nav-wishlist .nav-badge {
+  background: var(--color-shop-stitch);
+  color: var(--color-shop-chrome);
+}
+
+body:has(.catalog-search[open]) {
+  overflow: hidden;
+}
+
+.catalog-search {
+  --denim-focus: var(--color-shop-muted);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  width: min(42rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--color-shop-line);
+  border-radius: 1rem;
+  background: var(--color-shop-raised);
+  color: var(--color-shop-ink);
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--color-shop-chrome) 22%, transparent);
+}
+
+.catalog-search::backdrop {
+  background: color-mix(in srgb, var(--color-shop-chrome) 42%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.search-close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--color-shop-muted);
+  border-radius: 999px;
+  color: var(--color-shop-ink);
+}
+
+.search-close:hover,
+.catalog-search-result:hover {
+  background: var(--color-shop-page);
+}
+
+.catalog-search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--color-shop-muted);
+  border-radius: 0.75rem;
+  background: var(--color-shop-page);
+  color: var(--color-shop-muted);
+}
+
+.catalog-search-field:focus-within {
+  border-color: var(--color-shop-muted);
+  box-shadow: 0 0 0 2px var(--color-shop-muted);
+}
+
+.denim-app .catalog-search-field input {
+  width: 100%;
+  min-width: 0;
+  padding-block: 0.875rem;
+  background: transparent;
+  color: var(--color-shop-ink);
+  font-size: clamp(1.125rem, 4vw, 1.375rem);
+  outline: none;
+}

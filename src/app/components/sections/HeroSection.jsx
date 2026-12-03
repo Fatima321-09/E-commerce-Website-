@@ -2,10 +2,19 @@ import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { motion } from "motion/react";
+import { catalogPhotography } from "../../data/catalogPhotography";
+import { catalogOptions } from "../../data/catalog";
+import { useCatalog } from "../../context/CatalogContext";
 
 export function HeroSection() {
   const [scrollY, setScrollY] = useState(0);
   const heroRef = useRef(null);
+  const { products, loading } = useCatalog();
+  const stats = [
+    { value: products.length, label: "Catalog Styles" },
+    { value: catalogOptions(products, "fit").length, label: "Denim Fits" },
+    { value: products.filter((item) => item.isNewArrival).length, label: "New Arrivals" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);
@@ -19,23 +28,15 @@ export function HeroSection() {
       className="relative flex items-center justify-center overflow-hidden"
       style={{ minHeight: "100vh" }}
     >
-      {/* Background Video */}
+      {/* Background photography */}
       <div className="absolute inset-0 overflow-hidden">
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
+        <img
+          src={catalogPhotography.hero}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover"
           style={{ transform: `translateY(${scrollY * 0.3}px) scale(1.1)` }}
-          poster="https://images.unsplash.com/photo-1770795945741-80b6f482f812?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyYXclMjBkZW5pbSUyMHN0cmVldHdlYXIlMjBtb2RlbCUyMGRhcmslMjBiYWNrZ3JvdW5kfGVufDF8fHx8MTc3NTMwOTIzMHww&ixlib=rb-4.1.0&q=80&w=1080"
-        >
-          {/* Replace with your own hosted video URL */}
-          <source
-            src="https://cdn.coverr.co/videos/coverr-man-wearing-a-denim-jacket-3404/1080p.mp4"
-            type="video/mp4"
-          />
-        </video>
+        />
       </div>
 
       {/* Gradient overlays */}
@@ -61,10 +62,10 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-white/50 text-xs tracking-[0.4em] uppercase mb-6"
+            className="text-white/70 text-xs tracking-[0.4em] uppercase mb-6"
             style={{ fontWeight: 600 }}
           >
-            New Collection — SS26
+            DENIM HUB Collection
           </motion.p>
 
           <motion.h1
@@ -81,7 +82,7 @@ export function HeroSection() {
           >
             BEST
             <br />
-            <span style={{ color: "#e31837" }}>DEALS.</span>
+            <span style={{ color: "#a8ceff" }}>DEALS.</span>
             <br />
             REAL
             <br />
@@ -94,8 +95,7 @@ export function HeroSection() {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="text-white/60 text-sm max-w-sm mb-10 leading-relaxed"
           >
-            Premium style. Global export denim at
-            factory rates. Each unit is A Grade stock, sourced for you.
+            Find your next everyday pair. Browse denim by fit, wash, and size.
           </motion.p>
 
           <motion.div
@@ -107,7 +107,7 @@ export function HeroSection() {
             <Link
               to="/shop"
               className="inline-flex items-center gap-3 text-white px-10 py-4 text-xs tracking-widest transition-all hover:gap-5"
-              style={{ backgroundColor: "#e31837", fontWeight: 700 }}
+              style={{ backgroundColor: "#315e97", fontWeight: 700 }}
             >
               SHOP NOW
               <ArrowRight className="w-4 h-4" />
@@ -125,10 +125,10 @@ export function HeroSection() {
 
       {/* Scroll indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
-        <span className="text-white/30 text-xs tracking-widest uppercase">
+        <span className="text-white/70 text-xs tracking-widest uppercase">
           Scroll
         </span>
-        <ChevronDown className="w-4 h-4 text-white/30 animate-bounce" />
+        <ChevronDown className="w-4 h-4 text-white/70 animate-bounce" />
       </div>
 
       {/* Stats strip */}
@@ -140,11 +140,7 @@ export function HeroSection() {
         }}
       >
         <div className="max-w-[1400px] mx-auto px-6 py-5 grid grid-cols-3 divide-x divide-white/10">
-          {[
-            { value: "12oz", label: "Export Grade" },
-            { value: "100%", label: "Global Spec" },
-            { value: "50+", label: "Styles Available" },
-          ].map((stat) => (
+          {stats.map((stat) => (
             <div key={stat.label} className="text-center px-4">
               <p
                 className="text-white"
@@ -154,9 +150,9 @@ export function HeroSection() {
                   letterSpacing: "0.05em",
                 }}
               >
-                {stat.value}
+                {loading ? "..." : stat.value}
               </p>
-              <p className="text-white/30 text-xs tracking-widest uppercase mt-1">
+              <p className="text-white/70 text-xs tracking-widest uppercase mt-1">
                 {stat.label}
               </p>
             </div>

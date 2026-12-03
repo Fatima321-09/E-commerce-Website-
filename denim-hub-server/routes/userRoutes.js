@@ -8,11 +8,9 @@ const {
 const { protect } = require("../middleware/authMiddleware");
 
 // @desc Register a new user
-// This matches: POST http://localhost:5000/api/users/register
 router.post("/register", registerUser);
 
 // @desc Authenticate user & get token (Login)
-// This matches: POST http://localhost:5000/api/users/login
 router.post("/login", authUser);
 
 // @desc Logout user / clear cookie

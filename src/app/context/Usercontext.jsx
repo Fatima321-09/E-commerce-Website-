@@ -1,9 +1,12 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import API from "../../api/api"; // Import the Axios instance we configured withCredentials
 
 const UserContext = createContext();
 
 export const UserProvider = ({ children }) => {
+  const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [isAuth, setIsAuth] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -39,12 +42,13 @@ export const UserProvider = ({ children }) => {
       await API.post("/users/logout");
     } catch (err) {
       console.error("Logout handshake failed", err);
-    } finally {
-      // Always clear local state regardless of server response
-      setUser(null);
-      setIsAuth(false);
-      window.location.href = "/login";
+      toast.error("Logout failed. Please try again.");
+      return;
     }
+    setUser(null);
+    setIsAuth(false);
+    toast.success("You are signed out.");
+    navigate("/login", { replace: true });
   };
 
   return (

@@ -1,22 +1,38 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
+import { toast } from "sonner";
+
 const CartContext = createContext(null);
+
+export { calculateCartTotals, getPromoPercentage } from "../../../denim-hub-server/utils/orderPricing.mjs";
 
 export function CartProvider({ children }) {
   const [cartItems, setCartItems] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("denim-hub-cart")) || [];
+      const stored = JSON.parse(localStorage.getItem("denim-hub-cart"));
+      if (!Array.isArray(stored)) return [];
+      return stored.filter((item) =>
+        (item?.product?._id || item?.product?.id) &&
+        Number.isFinite(item.product.price) &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0
+      );
     } catch {
       return [];
     }
   });
 
   useEffect(() => {
-    localStorage.setItem("denim-hub-cart", JSON.stringify(cartItems));
+    try {
+      localStorage.setItem("denim-hub-cart", JSON.stringify(cartItems));
+    } catch {
+      // Keep the current cart usable when browser storage is unavailable.
+    }
   }, [cartItems]);
 
   const addToCart = (product, size, qty = 1) => {
     const incomingId = product._id || product.id;
+    toast.success("Added to your cart.");
     setCartItems((prev) => {
       const existing = prev.find(
         (item) => (item.product._id || item.product.id) === incomingId && item.size === size
@@ -33,6 +49,7 @@ export function CartProvider({ children }) {
   };
 
   const removeFromCart = (productId, size) => {
+    toast.success("Removed from your cart.");
     setCartItems((prev) =>
       prev.filter(
         (item) => !((item.product._id || item.product.id) === productId && item.size === size)

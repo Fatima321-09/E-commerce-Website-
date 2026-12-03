@@ -1,25 +1,29 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import { products } from "../../data/products";
+import { useCatalog } from "../../context/CatalogContext";
+import { catalogView } from "../../data/catalog";
+import { landingDenim } from "../../data/catalogPhotography";
 import { ProductCard } from "../ProductCard";
 
 export function NewArrivals() {
-  const newArrivals = products.filter((p) => p.isNew || !p.isSale).slice(0, 4);
+  const { products } = useCatalog();
+  const newArrivals = catalogView(landingDenim(products), "new-arrivals").slice(0, 4);
+  if (!newArrivals.length) return null;
 
   return (
-    <section className="py-24 px-6" style={{ backgroundColor: "#0a0a0a" }}>
+    <section className="py-24 px-6" style={{ backgroundColor: "var(--color-shop-page)" }}>
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-end justify-between mb-12">
           <div>
             <p
-              className="text-white/30 text-xs tracking-[0.4em] uppercase mb-3"
+              className="text-shop-muted text-xs tracking-[0.4em] uppercase mb-3"
               style={{ fontWeight: 600 }}
             >
               Just Dropped
             </p>
             <h2
-              className="text-white uppercase"
+              className="text-shop-ink uppercase"
               style={{
                 fontSize: "clamp(2rem, 4vw, 3.5rem)",
                 fontWeight: 900,
@@ -30,8 +34,8 @@ export function NewArrivals() {
             </h2>
           </div>
           <Link
-            to="/shop"
-            className="hidden md:flex items-center gap-2 text-white/50 hover:text-white text-xs tracking-widest transition-colors"
+            to="/shop/new-arrivals"
+            className="hidden md:flex items-center gap-2 text-shop-muted hover:text-shop-ink text-xs tracking-widest transition-colors"
             style={{ fontWeight: 700 }}
           >
             VIEW ALL <ArrowRight className="w-4 h-4" />
@@ -41,7 +45,7 @@ export function NewArrivals() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {newArrivals.map((product, i) => (
             <motion.div
-              key={product.id}
+              key={product._id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

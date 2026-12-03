@@ -6,31 +6,36 @@ const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "30d" });
 };
 
-// Helper function to set the cookie
+const sessionCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
+});
+
 const sendTokenCookie = (res, user) => {
   const token = generateToken(user._id, user.role);
-
-  const cookieOptions = {
-    httpOnly: true, // Prevents client-side JS from accessing the cookie
-    expires: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30-day expiry
-    secure: process.env.NODE_ENV === "production", // HTTPS only in production
-    sameSite: "Lax", // Mitigates CSRF risks
-  };
-
-  res.cookie("token", token, cookieOptions);
+  res.cookie("token", token, {
+    ...sessionCookieOptions(),
+    maxAge: 30 * 24 * 60 * 60 * 1000,
+  });
 };
 
 // @desc Register User
 exports.registerUser = async (req, res, next) => {
   // Destructure incoming data from the frontend form
-  const { name, email, password } = req.body;
+  const { name, email, password } = req.body ?? {};
+  if ([name, email, password].some((value) => typeof value !== "string" || !value.trim())) {
+    return res.status(400).json({ message: "Name, email and password are required" });
+  }
+  if (password.length < 8) {
+    return res.status(400).json({ message: "Password must be at least 8 characters." });
+  }
 
   try {
     // 1. Check if user already exists in MongoDB
     const userExists = await User.findOne({ email });
     if (userExists) {
-      res.status(400);
-      return next(new Error("User already exists"));
+      return res.status(400).json({ message: "User already exists" });
     }
 
     // 2. Create the user - This is where 500 errors often occur
@@ -51,18 +56,25 @@ exports.registerUser = async (req, res, next) => {
         role: user.role,
       });
     } else {
-      res.status(400);
-      return next(new Error("Invalid user data entry"));
+      return res.status(400).json({ message: "Invalid user data entry" });
     }
   } catch (error) {
-    // This catches database connection timeouts or Mongoose validation errors
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+    if (error.name === "ValidationError") {
+      return res.status(400).json({ message: "Invalid user data entry" });
+    }
     next(error);
   }
 };
 
 // @desc Login User
 exports.authUser = async (req, res, next) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body ?? {};
+  if ([email, password].some((value) => typeof value !== "string" || !value.trim())) {
+    return res.status(400).json({ message: "Email and password are required" });
+  }
 
   try {
     const user = await User.findOne({ email });
@@ -78,8 +90,7 @@ exports.authUser = async (req, res, next) => {
         role: user.role,
       });
     } else {
-      res.status(401);
-      return next(new Error("Invalid email or password"));
+      return res.status(401).json({ message: "Invalid email or password" });
     }
   } catch (error) {
     next(error);
@@ -88,11 +99,6 @@ exports.authUser = async (req, res, next) => {
 
 // @desc Logout User / Clear Cookie
 exports.logoutUser = (req, res) => {
-  res.cookie("token", "", {
-    httpOnly: true,
-    expires: new Date(0), // Set to epoch to delete immediately
-    sameSite: "Lax",
-    secure: process.env.NODE_ENV === "production",
-  });
+  res.clearCookie("token", sessionCookieOptions());
   res.status(200).json({ message: "Logged out successfully" });
 };

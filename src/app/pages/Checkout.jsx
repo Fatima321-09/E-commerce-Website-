@@ -1,131 +1,131 @@
-import React, { useState } from "react";
-import { useCart } from "../context/CartContext";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { toast } from "sonner";
+import { placeOrder } from "../../api/orders";
+import { paymentMethod } from "../../../denim-hub-server/utils/orderRules.mjs";
+import FormField from "../components/FormField";
+import { calculateCartTotals, useCart } from "../context/CartContext";
+import { useUser } from "../context/Usercontext";
 
 export default function Checkout() {
-  const { cartItems, totalItems } = useCart();
-  const navigate = useNavigate();
-  const [method, setMethod] = useState("cod");
+  const { cartItems, clearCart, totalItems, totalPrice: subtotal } = useCart();
+  const { user } = useUser();
+  const location = useLocation();
+  const [order, setOrder] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
+  const lastRequest = useRef(null);
+  const confirmationHeading = useRef(null);
 
-  const subtotal = cartItems.reduce(
-    (acc, item) => acc + item.product.price * item.quantity,
-    0,
-  );
-  const shipping = subtotal > 150 ? 0 : 15;
-  const total = subtotal + shipping;
+  useEffect(() => {
+    if (order) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      confirmationHeading.current?.focus({ preventScroll: true });
+    }
+  }, [order]);
 
-  const handlePlaceOrder = (e) => {
-    e.preventDefault();
-    alert("ORDER RECEIVED. YOUR EXPORT BATCH IS BEING PREPARED.");
-    navigate("/");
+  if (order) {
+    return (
+      <section className="mx-auto min-h-[65vh] max-w-xl px-6 pb-16 pt-32 text-center" aria-labelledby="order-confirmed">
+        <div className="rounded-xl border border-shop-line bg-shop-panel p-6 sm:p-10">
+          <CheckCircle2 className="mx-auto mb-4 size-10 text-shop-stitch" aria-hidden="true" />
+          <h1 id="order-confirmed" ref={confirmationHeading} tabIndex={-1} className="text-3xl font-bold">Order placed</h1>
+          <p className="mt-4 break-all text-sm text-shop-muted">Order #{order._id}</p>
+          <p className="mt-2 font-semibold">Total ${order.total.toFixed(2)} · {order.paymentMethod}</p>
+          <Link to="/customer" className="shop-button mt-6 inline-flex rounded-md px-5 py-3 text-sm font-semibold">
+            View My Orders
+          </Link>
+        </div>
+      </section>
+    );
+  }
+
+  if (!cartItems.length) return <Navigate to="/cart" replace />;
+
+  const promoCode = location.state?.promoCode;
+  const { shipping, discount, tax, total } = calculateCartTotals(subtotal, promoCode);
+
+  const handlePlaceOrder = async (event) => {
+    event.preventDefault();
+    if (submitting) return;
+    const form = new FormData(event.currentTarget);
+    const orderDetails = {
+      customerName: form.get("customerName").trim(),
+      phone: form.get("phone").trim(),
+      shippingAddress: form.get("shippingAddress").trim(),
+      city: form.get("city").trim(),
+      items: cartItems.map(({ product, size, quantity }) => ({
+        productId: product._id || product.id, size, quantity,
+      })),
+      promoCode,
+      expectedTotal: Number(total.toFixed(2)),
+    };
+    const signature = JSON.stringify(orderDetails);
+    if (lastRequest.current?.signature !== signature) {
+      const requestId = Array.from(crypto.getRandomValues(new Uint8Array(16)), (byte) =>
+        byte.toString(16).padStart(2, "0")
+      ).join("");
+      lastRequest.current = { signature, requestId };
+    }
+
+    setSubmitting(true);
+    try {
+      const { data } = await placeOrder({ ...orderDetails, requestId: lastRequest.current.requestId });
+      setOrder(data);
+      clearCart();
+      toast.success("Your order was placed.");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "We couldn’t confirm the order. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <div className="bg-[#0a0a0a] min-h-screen pt-24 pb-20 px-6 text-white font-sans uppercase tracking-widest">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16">
-        {/* LEFT SIDE: SHIPPING & PAYMENT */}
-        <form onSubmit={handlePlaceOrder} className="space-y-8">
-          <h2 className="text-2xl font-black mb-8 italic">SHIPPING REGISTRY</h2>
-
-          <div className="grid gap-4">
-            <input
-              required
-              id="full-name"
-              name="full-name"
-              type="text"
-              placeholder="FULL NAME"
-              className="bg-transparent border border-white/10 p-4 text-xs focus:border-[#e31837] outline-none"
-            />
-            <input
-              required
-              id="address"
-              name="address"
-              type="text"
-              placeholder="SHIPPING ADDRESS"
-              className="bg-transparent border border-white/10 p-4 text-xs focus:border-[#e31837] outline-none"
-            />
-            <div className="grid grid-cols-2 gap-4">
-              <input
-                required
-                id="city"
-                name="city"
-                type="text"
-                placeholder="CITY"
-                className="bg-transparent border border-white/10 p-4 text-xs focus:border-[#e31837] outline-none"
-              />
-              <input
-                required
-                id="phone"
-                name="phone"
-                type="tel"
-                placeholder="PHONE NUMBER"
-                className="bg-transparent border border-white/10 p-4 text-xs focus:border-[#e31837] outline-none"
-              />
+    <div className="min-h-screen bg-shop-page px-6 pb-20 pt-28 text-shop-ink">
+      <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2">
+        <form onSubmit={handlePlaceOrder} className="denim-form space-y-6">
+          <h1 className="text-2xl font-black uppercase tracking-widest">Checkout</h1>
+          <fieldset className="grid gap-5" disabled={submitting}>
+            <FormField required name="customerName" label="Full name" autoComplete="name" defaultValue={user?.name} maxLength={120} />
+            <FormField required name="shippingAddress" label="Shipping address" autoComplete="street-address" maxLength={500} />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <FormField required name="city" label="City" autoComplete="address-level2" maxLength={120} />
+              <FormField required name="phone" label="Phone number" type="tel" autoComplete="tel" maxLength={40} />
             </div>
+          </fieldset>
+
+          <div className="rounded-md border border-shop-line bg-shop-panel p-4">
+            <p className="text-sm text-shop-muted">Payment method</p>
+            <p className="mt-1 font-semibold">{paymentMethod}</p>
           </div>
 
-          <h2 className="text-2xl font-black mt-12 mb-8 italic">
-            PAYMENT PROTOCOL
-          </h2>
-          <div className="space-y-4">
-            <div
-              onClick={() => setMethod("cod")}
-              className={`p-4 border cursor-pointer flex justify-between items-center ${method === "cod" ? "border-[#e31837] bg-[#e31837]/5" : "border-white/10"}`}
-            >
-              <span className="text-xs">CASH ON DELIVERY</span>
-              {method === "cod" && <span className="text-[#e31837]">●</span>}
-            </div>
-
-            <div
-              onClick={() => setMethod("card")}
-              className={`p-4 border cursor-pointer flex justify-between items-center ${method === "card" ? "border-[#e31837] bg-[#e31837]/5" : "border-white/10"}`}
-            >
-              <span className="text-xs">CREDIT / DEBIT CARD</span>
-              {method === "card" && <span className="text-[#e31837]">●</span>}
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            className="w-full bg-[#e31837] text-white py-5 font-black text-sm hover:bg-white hover:text-black transition-colors mt-8"
-          >
-            CONFIRM EXPORT ORDER
+          <button type="submit" disabled={submitting} className="shop-button w-full rounded-md py-4 text-sm font-bold disabled:cursor-wait disabled:opacity-60">
+            {submitting ? "Placing order…" : "Place order"}
           </button>
         </form>
 
-        {/* RIGHT SIDE: SUMMARY */}
-        <div className="bg-[#111] p-8 border border-white/5 h-fit">
-          <h2 className="text-xl font-black mb-8 opacity-50">
-            ORDER SUMMARY ({totalItems})
-          </h2>
-          <div className="space-y-4 mb-8">
-            {cartItems.map((item, i) => (
-              <div
-                key={i}
-                className="flex justify-between text-[10px] border-b border-white/5 pb-4"
-              >
-                <span>
-                  {item.product.name} x{item.quantity}
-                </span>
-                <span>${(item.product.price * item.quantity).toFixed(2)}</span>
-              </div>
+        <section className="h-fit rounded-xl border border-shop-line bg-shop-panel p-6 sm:p-8" aria-labelledby="checkout-summary">
+          <h2 id="checkout-summary" className="mb-6 text-xl font-bold">Order summary ({totalItems})</h2>
+          <ul className="mb-6 divide-y divide-shop-line">
+            {cartItems.map((item) => (
+              <li key={`${item.product._id || item.product.id}:${item.size}`} className="flex justify-between gap-4 py-3 text-sm">
+                <div>
+                  <p>{item.product.name}</p>
+                  <p className="mt-1 text-xs text-shop-muted">Size {item.size} · Qty {item.quantity}</p>
+                </div>
+                <span className="shrink-0 tabular-nums">${(item.product.price * item.quantity).toFixed(2)}</span>
+              </li>
             ))}
-          </div>
-          <div className="space-y-2 text-xs">
-            <div className="flex justify-between opacity-50">
-              <span>SUBTOTAL</span>
-              <span>${subtotal.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between opacity-50">
-              <span>SHIPPING</span>
-              <span>${shipping === 0 ? "FREE" : shipping.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between text-lg font-black pt-4 border-t border-white/10 text-[#e31837]">
-              <span>TOTAL</span>
-              <span>${total.toFixed(2)}</span>
-            </div>
-          </div>
-        </div>
+          </ul>
+          <dl className="space-y-2 text-sm">
+            <div className="flex justify-between text-shop-muted"><dt>Subtotal</dt><dd>${subtotal.toFixed(2)}</dd></div>
+            <div className="flex justify-between text-shop-muted"><dt>Shipping</dt><dd>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</dd></div>
+            {discount > 0 && <div className="flex justify-between text-shop-muted"><dt>Discount</dt><dd>−${discount.toFixed(2)}</dd></div>}
+            <div className="flex justify-between text-shop-muted"><dt>Tax</dt><dd>${tax.toFixed(2)}</dd></div>
+            <div className="flex justify-between border-t border-shop-line pt-4 text-lg font-bold"><dt>Total</dt><dd>${total.toFixed(2)}</dd></div>
+          </dl>
+        </section>
       </div>
     </div>
   );

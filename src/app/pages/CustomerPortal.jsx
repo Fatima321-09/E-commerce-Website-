@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { useUser } from "../context/UserContext";
+import { toast } from "sonner";
+import OrderList from "../components/OrderList";
+import { useUser } from "../context/Usercontext";
 
 export default function CustomerPortal() {
   const { user, logout } = useUser();
@@ -12,12 +14,17 @@ export default function CustomerPortal() {
   });
 
   const handleSave = () => {
-    setIsEditing(false);
-    localStorage.setItem("denim-hub-profile", JSON.stringify(profile));
+    try {
+      localStorage.setItem("denim-hub-profile", JSON.stringify(profile));
+      setIsEditing(false);
+      toast.success("Shipping details saved on this device.");
+    } catch {
+      toast.error("Shipping details could not be saved on this device.");
+    }
   };
 
   return (
-    <div className="min-h-screen bg-black text-white p-8 pt-24">
+    <div className="min-h-screen bg-shop-page text-shop-ink px-4 pb-10 pt-28 sm:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Header with logout */}
         <header className="mb-12 flex items-start justify-between">
@@ -25,16 +32,16 @@ export default function CustomerPortal() {
             <h1 className="text-3xl font-bold tracking-tighter italic">
               WELCOME BACK, {user?.name?.toUpperCase() || "CUSTOMER"}
             </h1>
-            <p className="text-zinc-500 italic text-sm mt-1">
+            <p className="text-shop-muted italic text-sm mt-1">
               Member since 2026
             </p>
-            <p className="text-zinc-600 text-[10px] tracking-widest mt-1">
+            <p className="text-shop-muted text-xs tracking-widest mt-1">
               {user?.email}
             </p>
           </div>
           <button
             onClick={logout}
-            className="text-[10px] font-black tracking-[0.3em] border border-zinc-800 px-6 py-3 hover:border-red-600 hover:text-red-600 transition-all mt-2"
+            className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all mt-2"
           >
             LOGOUT 
           </button>
@@ -47,18 +54,18 @@ export default function CustomerPortal() {
               onClick={() => setActiveTab("orders")}
               className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "orders"
-                  ? "bg-[#e31837] text-white"
-                  : "border border-zinc-800 hover:border-zinc-600"
+                  ? "bg-shop-primary text-shop-on-primary"
+                  : "border border-shop-line hover:border-shop-line"
               }`}
             >
-              ORDER HISTORY
+              MY ORDERS
             </button>
             <button
               onClick={() => setActiveTab("shipping")}
               className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "shipping"
-                  ? "bg-[#e31837] text-white"
-                  : "border border-zinc-800 hover:border-zinc-600"
+                  ? "bg-shop-primary text-shop-on-primary"
+                  : "border border-shop-line hover:border-shop-line"
               }`}
             >
               SHIPPING REGISTRY
@@ -67,8 +74,8 @@ export default function CustomerPortal() {
               onClick={() => setActiveTab("account")}
               className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "account"
-                  ? "bg-[#e31837] text-white"
-                  : "border border-zinc-800 hover:border-zinc-600"
+                  ? "bg-shop-primary text-shop-on-primary"
+                  : "border border-shop-line hover:border-shop-line"
               }`}
             >
               ACCOUNT DETAILS
@@ -77,42 +84,22 @@ export default function CustomerPortal() {
 
           {/* Main Content Area */}
           <main className="lg:col-span-3">
-            {activeTab === "orders" && (
-              <section>
-                <h2 className="text-xs font-bold mb-6 uppercase tracking-[0.3em] text-zinc-500">
-                  Recent Orders
-                </h2>
-                <div className="border border-zinc-800 p-6 bg-[#0f0f0f]">
-                  <div className="flex justify-between items-center border-b border-zinc-800 pb-4">
-                    <div>
-                      <p className="text-[10px] text-zinc-500 font-mono">
-                        Order #DH-9912
-                      </p>
-                      <p className="font-bold text-sm">
-                        Vintage Slim Fit - Size 32
-                      </p>
-                    </div>
-                    <span className="bg-zinc-800 px-3 py-1 text-[10px] font-bold tracking-widest">
-                      SHIPPED
-                    </span>
-                  </div>
-                </div>
-              </section>
-            )}
+            {activeTab === "orders" && <OrderList />}
 
             {activeTab === "shipping" && (
               <section>
-                <h2 className="text-xs font-bold mb-6 uppercase tracking-[0.3em] text-zinc-500">
+                <h2 className="text-xs font-bold mb-6 uppercase tracking-[0.3em] text-shop-muted">
                   Shipping Registry
                 </h2>
-                <div className="border border-zinc-800 p-8 bg-[#0f0f0f] space-y-6">
+                <div className="denim-form rounded-lg border border-shop-line p-5 sm:p-8 bg-shop-panel space-y-5">
                   <div>
-                    <label className="block text-[10px] text-zinc-500 mb-2 tracking-widest">
-                      DEFAULT ADDRESS
+                    <label htmlFor={isEditing ? "profile-address" : undefined}>
+                      Default address
                     </label>
                     {isEditing ? (
                       <textarea
-                        className="w-full bg-black border border-red-600 p-4 text-sm outline-none"
+                        id="profile-address"
+                        autoComplete="street-address"
                         value={profile.address}
                         onChange={(e) =>
                           setProfile({ ...profile, address: e.target.value })
@@ -121,18 +108,20 @@ export default function CustomerPortal() {
                         placeholder="Enter your address..."
                       />
                     ) : (
-                      <p className="text-sm leading-relaxed text-zinc-300">
+                      <p className="text-sm leading-relaxed text-shop-muted">
                         {profile.address || "No address saved yet."}
                       </p>
                     )}
                   </div>
                   <div>
-                    <label className="block text-[10px] text-zinc-500 mb-2 tracking-widest">
-                      PHONE NUMBER
+                    <label htmlFor={isEditing ? "profile-phone" : undefined}>
+                      Phone number
                     </label>
                     {isEditing ? (
                       <input
-                        className="w-full bg-black border border-red-600 p-4 text-sm outline-none"
+                        id="profile-phone"
+                        type="tel"
+                        autoComplete="tel"
                         value={profile.phone}
                         onChange={(e) =>
                           setProfile({ ...profile, phone: e.target.value })
@@ -140,7 +129,7 @@ export default function CustomerPortal() {
                         placeholder="+92 300 0000000"
                       />
                     ) : (
-                      <p className="text-sm text-zinc-300">
+                      <p className="text-sm text-shop-muted">
                         {profile.phone || "No phone saved yet."}
                       </p>
                     )}
@@ -150,14 +139,14 @@ export default function CustomerPortal() {
                       onClick={() =>
                         isEditing ? handleSave() : setIsEditing(true)
                       }
-                      className="bg-white text-black px-6 py-2 text-[10px] font-black tracking-widest hover:bg-[#e31837] hover:text-white transition-all"
+                      className="shop-button rounded-md px-6 py-2 text-xs font-black tracking-widest transition-colors"
                     >
                       {isEditing ? "SAVE REGISTRY" : "EDIT ADDRESS"}
                     </button>
                     {isEditing && (
                       <button
                         onClick={() => setIsEditing(false)}
-                        className="text-[10px] font-black tracking-widest px-6 py-2 border border-zinc-700"
+                        className="text-xs font-black tracking-widest px-6 py-2 border border-shop-line"
                       >
                         CANCEL
                       </button>
@@ -169,34 +158,34 @@ export default function CustomerPortal() {
 
             {activeTab === "account" && (
               <section>
-                <h2 className="text-xs font-bold mb-6 uppercase tracking-[0.3em] text-zinc-500">
+                <h2 className="text-xs font-bold mb-6 uppercase tracking-[0.3em] text-shop-muted">
                   Account Details
                 </h2>
-                <div className="border border-zinc-800 p-8 bg-[#0f0f0f] space-y-6">
+                <div className="rounded-lg border border-shop-line p-5 sm:p-8 bg-shop-panel space-y-6">
                   <div>
-                    <label className="block text-[10px] text-zinc-500 mb-2 tracking-widest">
+                    <label className="block text-xs text-shop-muted mb-2 tracking-widest">
                       FULL NAME
                     </label>
                     <p className="text-sm font-bold">{user?.name}</p>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-zinc-500 mb-2 tracking-widest">
+                    <label className="block text-xs text-shop-muted mb-2 tracking-widest">
                       EMAIL ADDRESS
                     </label>
                     <p className="text-sm font-bold">{user?.email}</p>
                   </div>
                   <div>
-                    <label className="block text-[10px] text-zinc-500 mb-2 tracking-widest">
+                    <label className="block text-xs text-shop-muted mb-2 tracking-widest">
                       ACCOUNT TYPE
                     </label>
                     <p className="text-sm font-bold">
                       {user?.role?.toUpperCase()}
                     </p>
                   </div>
-                  <div className="pt-4 border-t border-zinc-800">
+                  <div className="pt-4 border-t border-shop-line">
                     <button
                       onClick={logout}
-                      className="text-[10px] font-black tracking-[0.3em] border border-zinc-800 px-6 py-3 hover:border-red-600 hover:text-red-600 transition-all"
+                      className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all"
                     >
                       LOGOUT
                     </button>

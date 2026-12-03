@@ -126,7 +126,7 @@ Persistence behavior:
 
 ### Prerequisites
 
-- Node.js 18+ (recommended)
+- Node.js 20.19+
 - npm 9+ (recommended)
 
 ### Install
@@ -137,17 +137,27 @@ npm install
 
 ### Run in Development
 
+Install the server dependencies with `npm --prefix denim-hub-server install`.
+Set `MONGO_URI` and `JWT_SECRET` in `denim-hub-server/.env`, then run
+`node denim-hub-server/server.js` from the project root.
+
 ```bash
 npm run dev
 ```
 
 Vite will print the local URL (typically `http://localhost:5173`).
+Vite proxies `/api` to port 5000 by default. If the server uses a different
+port, set `API_PROXY_TARGET` in the frontend environment to the backend origin.
 
 ### Build for Production
 
 ```bash
 npm run build
 ```
+
+On a same-origin deployment, forward `/api` to Express. If the frontend calls
+a separate HTTPS origin directly, set `VITE_API_URL` to the backend URL including
+`/api` before building, and set the backend's `CLIENT_URL` to the frontend origin.
 
 ## Scripts
 

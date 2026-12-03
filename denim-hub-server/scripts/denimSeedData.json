@@ -1,0 +1,778 @@
+[
+  {
+    "key": "womenSkinny",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/311-shaping-skinny-womens-jeans/p/196260631",
+    "product": {
+      "name": "Levi's 311 Shaping Skinny Jeans — Medium Wash",
+      "fit": "Skinny",
+      "price": 79,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_19626-0631_GLO_CM_DA?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#416384"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "Close-fitting leg from thigh to ankle with a mid-rise waist.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "womenStraight",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/straight/724-high-rise-straight-womens-jeans/p/188830277",
+    "product": {
+      "name": "Levi's 724 High Rise Straight Jeans — Medium Wash",
+      "fit": "Straight",
+      "price": 89,
+      "image": "https://lsco.scene7.com/is/image/lsco/188830277-dynamic1-pdp?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#567595"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "High-rise jeans with a straight leg from knee to hem.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "womenMom",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/taper/80s-mom-womens-jeans/p/A35060014",
+    "product": {
+      "name": "Levi's ’80s Mom Jeans — Light Wash",
+      "fit": "Mom",
+      "price": 85,
+      "image": "https://lsco.scene7.com/is/image/lsco/A35060014-front-pdp-ld?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#7692af"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "High-rise mom cut with room through the thigh and a tapered ankle.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "womenWide",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/loose-baggy-jeans/ribcage-wide-leg-womens-jeans/p/A60810092",
+    "product": {
+      "name": "Levi's Ribcage Wide Leg Jeans — Medium Wash",
+      "fit": "Wide-leg",
+      "price": 109,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_A6081-0092_GLO_CM_DA?fit=crop%2C1&fmt=jpeg&hei=880&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=880",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#587793"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "High-waisted jeans with a wide leg that falls straight through the hem.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "womenFlare",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/bootcut/726-high-rise-flare-womens-jeans/p/A34100168",
+    "product": {
+      "name": "Levi's 726 High Rise Flare Jeans — Medium Wash",
+      "fit": "Flared",
+      "price": 95,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_A3410-0168_GLO_CM_DA?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#55738e"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "High-rise flare jeans with a close fit through the upper leg and a wider hem.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "womenBoyfriend",
+    "source": "https://www.levi.com/US/en_US/clothing/women/jeans/straight/boyfriend-mid-rise-womens-jeans/p/198870379",
+    "product": {
+      "name": "Levi's Mid-Rise Boyfriend Jeans — Light Wash",
+      "fit": "Boyfriend",
+      "price": 75,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_19887-0379_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Women",
+      "colors": [
+        "#8babc3"
+      ],
+      "sizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "waistSizes": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32"
+      ],
+      "lengths": [
+        "28",
+        "30",
+        "32"
+      ],
+      "description": "Mid-rise, easy-fitting boyfriend jeans in a light blue wash.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menSlim",
+    "source": "https://www.levi.com/US/en_US/clothing/men/jeans/slim/511TM-slim-authentic-soft-mens-jeans/p/045115834",
+    "product": {
+      "name": "Levi's 511 Slim Authentic Soft Jeans — Medium Wash",
+      "fit": "Slim",
+      "price": 89,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_04511-5834_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#587697"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Slim through the seat and thigh with a narrow leg.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menStraight",
+    "source": "https://www.levi.com/US/en_US/clothing/men/jeans/straight/501-original-shrink-to-fitTM-mens-jeans/p/005010000",
+    "product": {
+      "name": "Levi's 501 Original Shrink-to-Fit Jeans — Dark Wash",
+      "fit": "Straight",
+      "price": 95,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_00501-0000_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#263e58"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Original straight-leg jeans in dark indigo. The denim is designed to shrink with washing.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menRelaxed",
+    "source": "https://www.levi.com/US/en_US/clothing/men/jeans/relaxed/550TM-relaxed-mens-jeans/p/005504891",
+    "product": {
+      "name": "Levi's 550 Relaxed Jeans — Medium Wash",
+      "fit": "Relaxed",
+      "price": 79,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_00550-4891_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#64809b"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Relaxed jeans with extra room through the seat and thigh.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menTapered",
+    "source": "https://www.levi.com/US/en_US/clothing/men/jeans/taper/512TM-slim-taper-mens-jeans/p/288331195",
+    "product": {
+      "name": "Levi's 512 Slim Taper Jeans — Medium Wash",
+      "fit": "Tapered",
+      "price": 85,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_28833-1195_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#56718a"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Slim fit through the thigh with a tapered leg opening.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menSkinny",
+    "source": "https://www.levi.com/US/en_US/clothing/men/jeans/skinny/510TM-skinny-mens-jeans/p/055100862",
+    "product": {
+      "name": "Levi's 510 Skinny Jeans — Black",
+      "fit": "Skinny",
+      "price": 79,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_05510-0862_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#272727"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Black skinny jeans that sit close through the thigh, knee, and ankle.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "menLoose",
+    "source": "https://levi.com.my/cdn/shop/files/levis-mens-568-loose-straight-jeans-290370092_290370092_1_CM_FV_08fcdb83-c1e5-4065-a68f-25cb18eded82.jpg?v=1754030550",
+    "product": {
+      "name": "Levi's 568 Loose Straight Jeans",
+      "fit": "Loose",
+      "price": 99,
+      "image": "https://levi.com.my/cdn/shop/files/levis-mens-568-loose-straight-jeans-290370092_290370092_1_CM_FV_08fcdb83-c1e5-4065-a68f-25cb18eded82.jpg?v=1754030550",
+      "category": "Jeans",
+      "gender": "Men",
+      "colors": [
+        "#657d95"
+      ],
+      "sizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "waistSizes": [
+        "28",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "36",
+        "38"
+      ],
+      "lengths": [
+        "30",
+        "32",
+        "34"
+      ],
+      "description": "Loose straight-leg jeans with room through the seat, thigh, and leg.",
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "shirtLoganBlue",
+    "source": "https://www.levi.com/US/en_US/clothing/women/shirts-blouses-tops/logan-short-sleeve-denim-shirt/p/005CR0006",
+    "product": {
+      "name": "Levi's Logan Short-Sleeve Denim Shirt - Blue",
+      "category": "Shirts",
+      "gender": "Women",
+      "fit": "Regular",
+      "price": 69,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_005CR-0006_GLO_CM_DA?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "description": "Short-sleeve denim button-up in a blue wash.",
+      "colors": [
+        "#587b99"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "shirtLoganWhite",
+    "source": "https://www.levi.com/US/en_US/clothing/women/shirts-blouses-tops/logan-short-sleeve-denim-shirt/p/005CR0001",
+    "product": {
+      "name": "Levi's Logan Short-Sleeve Denim Shirt - White",
+      "category": "Shirts",
+      "gender": "Women",
+      "fit": "Regular",
+      "price": 69,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_005CR-0001_GLO_CM_DA?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "description": "White denim button-up with short sleeves.",
+      "colors": [
+        "#efede7"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "shirtClassic",
+    "source": "https://www.levi.com/US/en_US/clothing/men/shirts/classic-standard-western-denim-shirt/p/857450000",
+    "product": {
+      "name": "Levi's Classic Standard Western Denim Shirt - Black",
+      "category": "Shirts",
+      "gender": "Men",
+      "fit": "Standard",
+      "price": 75,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_85745-0000_GLO_CM_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "description": "Black long-sleeve denim shirt with western styling and a standard cut.",
+      "colors": [
+        "#292a2b"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "shirtBarstow",
+    "source": "https://www.levi.com/US/en_US/clothing/men/shirts/barstow-standard-western-denim-shirt/p/857440114",
+    "product": {
+      "name": "Levi's Barstow Standard Western Denim Shirt - Black",
+      "category": "Shirts",
+      "gender": "Men",
+      "fit": "Standard",
+      "price": 85,
+      "image": "https://lsco.scene7.com/is/image/lsco/857440114-dynamic1-pdp?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "description": "Black denim western shirt with snap closures and flap chest pockets.",
+      "colors": [
+        "#28282b"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "hoodieGraphic",
+    "source": "https://www.levi.com/US/en_US/clothing/men/sweaters-sweatshirts/graphic-pullover-hoodie/p/196220005",
+    "product": {
+      "name": "Levi's Graphic Pullover Hoodie - Black",
+      "category": "Hoodies",
+      "gender": "Men",
+      "fit": "Regular",
+      "price": 59,
+      "image": "https://lsco.scene7.com/is/image/lsco/196220005-front-pdp?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "description": "Black pullover hoodie with the Levi's batwing graphic.",
+      "colors": [
+        "#242426"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "hoodieWorkwear",
+    "source": "https://www.levi.com/US/en_US/workwear/pullover-hoodie/p/0084Q0000",
+    "product": {
+      "name": "Levi's Workwear Pullover Hoodie - Black",
+      "category": "Hoodies",
+      "gender": "Men",
+      "fit": "Regular",
+      "price": 79,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_0084Q-0000_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "description": "A black pullover hoodie from the Levi's Workwear line.",
+      "colors": [
+        "#202124"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "hoodieRelaxed",
+    "source": "https://www.levi.com/US/en_US/clothing/men/sweaters-sweatshirts/hoodies/relaxed-graphic-hoodie/p/384790471",
+    "product": {
+      "name": "Levi's Relaxed Graphic Hoodie - Black",
+      "category": "Hoodies",
+      "gender": "Men",
+      "fit": "Relaxed",
+      "price": 65,
+      "image": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_38479-0471_GLO_CL_FV?fit=crop%2C1&fmt=jpeg&hei=400&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=400",
+      "description": "Black graphic hoodie with a roomy relaxed cut for layering.",
+      "colors": [
+        "#262628"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  },
+  {
+    "key": "hoodieGrey",
+    "source": "https://www.levi.com/US/en_US/clothing/men/sweaters-sweatshirts/standard-fit-graphic-hoodie-sweatshirt/p/384240084",
+    "product": {
+      "name": "Levi's Standard Fit Graphic Hoodie - Grey",
+      "category": "Hoodies",
+      "gender": "Men",
+      "fit": "Standard",
+      "price": 65,
+      "image": "https://lsco.scene7.com/is/image/lsco/384240084-front-pdp-ld?fit=crop%2C1&fmt=jpeg&hei=2500&op_usm=0.6%2C0.6%2C8&qlt=70&resMode=sharp2&wid=2000",
+      "description": "Grey graphic hoodie with a standard fit and pullover construction.",
+      "colors": [
+        "#a4a4a3"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "isNewArrival": true,
+      "isSale": false,
+      "rating": 0,
+      "reviews": 0,
+      "stock": 0
+    }
+  }
+]
