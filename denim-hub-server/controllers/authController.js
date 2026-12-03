@@ -9,7 +9,7 @@ const generateToken = (id, role) => {
 const sessionCookieOptions = () => ({
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 });
 
 const sendTokenCookie = (res, user) => {
