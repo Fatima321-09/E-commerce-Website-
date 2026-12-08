@@ -1,7 +1,9 @@
 import { createContext, useContext, useSyncExternalStore } from "react";
 
 import { toast } from "sonner";
-export { calculateCartTotals, getPromoPercentage } from "../../../denim-hub-server/utils/orderPricing.mjs";
+import orderPricing from "../../../denim-hub-server/utils/orderPricing.js";
+
+export const { calculateCartTotals, getPromoPercentage } = orderPricing;
 
 const CartContext = createContext(null);
 

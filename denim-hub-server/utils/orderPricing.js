@@ -13,4 +13,4 @@ function calculateCartTotals(subtotal, promoCode) {
   return { shipping, discount, tax, total: subtotal - discount + shipping + tax };
 }
 
-export { calculateCartTotals, getPromoPercentage };
+module.exports = { calculateCartTotals, getPromoPercentage };

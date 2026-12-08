@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { fetchMyOrders, fetchOrders, updateOrderStatus } from "../../api/orders";
-import { orderStatuses } from "../../../denim-hub-server/utils/orderRules.mjs";
+import orderRules from "../../../denim-hub-server/utils/orderRules.js";
 
+const { orderStatuses } = orderRules;
 const orderDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 
 export default function OrderList({ canManage = false, onOrdersChange }) {
