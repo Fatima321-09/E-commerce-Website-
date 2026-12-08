@@ -6,11 +6,15 @@ const generateToken = (id, role) => {
   return jwt.sign({ id, role }, process.env.JWT_SECRET, { expiresIn: "30d" });
 };
 
-const sessionCookieOptions = () => ({
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-});
+const sessionCookieOptions = () => {
+  const isDeployed = process.env.VERCEL === "1" || process.env.NODE_ENV === "production";
+
+  return {
+    httpOnly: true,
+    secure: isDeployed,
+    sameSite: isDeployed ? "none" : "lax",
+  };
+};
 
 const sendTokenCookie = (res, user) => {
   const token = generateToken(user._id, user.role);

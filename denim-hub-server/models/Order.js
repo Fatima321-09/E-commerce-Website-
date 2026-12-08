@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const { orderStatuses, paymentMethod } = require("../utils/orderRules");
+const { orderStatuses, paymentMethod } = require("../utils/orderRules.mjs");
 
 const itemSchema = new mongoose.Schema({
   product: { type: mongoose.Schema.Types.ObjectId, ref: "Product", required: true },

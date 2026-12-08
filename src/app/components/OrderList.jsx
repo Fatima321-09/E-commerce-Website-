@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { fetchMyOrders, fetchOrders, updateOrderStatus } from "../../api/orders";
-import orderRules from "../../../denim-hub-server/utils/orderRules.js";
+import { orderStatuses } from "../../../denim-hub-server/utils/orderRules.mjs";
 
-const { orderStatuses } = orderRules;
 const orderDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium" });
 
-export default function OrderList({ canManage = false }) {
-  const [orders, setOrders] = useState([]);
+export default function OrderList({ canManage = false, onOrdersChange }) {
+  const [orders, setOrders] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [pendingIds, setPendingIds] = useState([]);
   const [loadAttempt, setLoadAttempt] = useState(0);
+
+  useEffect(() => {
+    onOrdersChange?.(orders);
+  }, [onOrdersChange, orders]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -54,7 +57,7 @@ export default function OrderList({ canManage = false }) {
             Try again
           </button>
         </div>
-      ) : !orders.length ? (
+      ) : !orders?.length ? (
         <p className="rounded-lg border border-shop-line bg-shop-panel p-5 text-sm text-shop-muted">
           {canManage ? "No orders have been placed yet." : "You haven’t placed an order yet."}
         </p>

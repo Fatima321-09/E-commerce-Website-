@@ -1,35 +1,75 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 
 import { toast } from "sonner";
-import orderPricing from "../../../denim-hub-server/utils/orderPricing.js";
+export { calculateCartTotals, getPromoPercentage } from "../../../denim-hub-server/utils/orderPricing.mjs";
 
 const CartContext = createContext(null);
 
-export const { calculateCartTotals, getPromoPercentage } = orderPricing;
+const cartKey = "denim-hub-cart";
+const cartChanged = "denim-hub-cart-changed";
+let storedSnapshot;
+let cartSnapshot = [];
+
+function readCart() {
+  let stored;
+  try {
+    stored = localStorage.getItem(cartKey);
+  } catch {
+    return cartSnapshot;
+  }
+  if (stored === storedSnapshot) return cartSnapshot;
+
+  storedSnapshot = stored;
+  try {
+    const entries = JSON.parse(stored);
+    cartSnapshot = Array.isArray(entries) ? entries.flatMap((item) => {
+      const product = item?.product;
+      const price = parseStoredNumber(product?.price);
+      const quantity = parseStoredNumber(item?.quantity);
+      if (!(product?._id || product?.id) || !Number.isFinite(price) || price < 0 ||
+          !Number.isSafeInteger(quantity) || quantity < 1) return [];
+      const colors = Array.isArray(product.colors) ? product.colors : [];
+      return [{ ...item, quantity, product: { ...product, price, colors } }];
+    }) : [];
+  } catch {
+    cartSnapshot = [];
+  }
+  return cartSnapshot;
+}
+
+function parseStoredNumber(value) {
+  return typeof value === "number" || (typeof value === "string" && value.trim()) ? Number(value) : NaN;
+}
+
+function subscribeToCart(onChange) {
+  const onStorage = (event) => {
+    if (event.key === cartKey || event.key === null) onChange();
+  };
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("focus", onChange);
+  window.addEventListener(cartChanged, onChange);
+  return () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("focus", onChange);
+    window.removeEventListener(cartChanged, onChange);
+  };
+}
+
+function setCartItems(update) {
+  const items = update(readCart());
+  try {
+    const serialized = JSON.stringify(items);
+    localStorage.setItem(cartKey, serialized);
+    storedSnapshot = serialized;
+  } catch {
+    // Keep the current cart usable when browser storage is unavailable.
+  }
+  cartSnapshot = items;
+  window.dispatchEvent(new Event(cartChanged));
+}
 
 export function CartProvider({ children }) {
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const stored = JSON.parse(localStorage.getItem("denim-hub-cart"));
-      if (!Array.isArray(stored)) return [];
-      return stored.filter((item) =>
-        (item?.product?._id || item?.product?.id) &&
-        Number.isFinite(item.product.price) &&
-        Number.isInteger(item.quantity) &&
-        item.quantity > 0
-      );
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    try {
-      localStorage.setItem("denim-hub-cart", JSON.stringify(cartItems));
-    } catch {
-      // Keep the current cart usable when browser storage is unavailable.
-    }
-  }, [cartItems]);
+  const cartItems = useSyncExternalStore(subscribeToCart, readCart);
 
   const addToCart = (product, size, qty = 1) => {
     const incomingId = product._id || product.id;
@@ -72,7 +112,7 @@ export function CartProvider({ children }) {
     );
   };
 
-  const clearCart = () => setCartItems([]);
+  const clearCart = () => setCartItems(() => []);
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const totalPrice = cartItems.reduce(

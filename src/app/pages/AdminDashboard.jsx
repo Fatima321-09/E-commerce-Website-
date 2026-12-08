@@ -5,13 +5,21 @@ import { toast } from "sonner";
 import {
   fetchProducts,
   addProduct as uploadToDb,
+  updateProduct as saveToDb,
   deleteProduct as deleteFromDb,
 } from "../../api/productAp"; // API helpers
 import { useCatalog } from "../context/CatalogContext";
 import { useUser } from "../context/Usercontext";
 
+const rowButton = "text-xs font-bold rounded-md border border-shop-line px-3 py-2 text-shop-ink hover:bg-shop-raised disabled:opacity-50";
+const splitSizes = (value) => value.split(",").map((size) => size.trim()).filter(Boolean);
+
 export default function AdminDashboard() {
   const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState(null);
+  const [productAction, setProductAction] = useState(null);
+  const [actionPending, setActionPending] = useState(false);
+  const [actionError, setActionError] = useState("");
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(true);
   const { logout } = useUser();
@@ -58,9 +66,7 @@ const handleSubmit = async (e) => {
     price: parseFloat(newProduct.price),
     stock: parseInt(newProduct.stock),
     // Clean up the size array
-    sizes: newProduct.sizes
-      ? newProduct.sizes.split(",").map((s) => s.trim()).filter(Boolean)
-      : [],
+    sizes: splitSizes(newProduct.sizes),
   };
 
   try {
@@ -91,18 +97,62 @@ const handleSubmit = async (e) => {
   }
 };
 
-  // 3. DELETE FROM DATABASE (TERMINATE PROTOCOL)
-  const terminateProduct = async (id) => {
-    if (window.confirm("CONFIRM TERMINATION OF ITEM?")) {
-      try {
+  const openProductAction = (type, product) => {
+    const usesWaistSizes = Boolean(product.waistSizes?.length && product.lengths?.length);
+    setActionError("");
+    setProductAction({
+      type,
+      product,
+      usesWaistSizes,
+      fields: {
+        name: product.name,
+        price: product.price,
+        sizes: (usesWaistSizes ? product.waistSizes : product.sizes ?? []).join(", "),
+        lengths: (product.lengths ?? []).join(", "),
+        fit: product.fit,
+        image: product.image,
+      },
+    });
+  };
+
+  const submitProductAction = async (event) => {
+    event.preventDefault();
+    if (actionPending) return;
+    const { product: { _id: id }, type, fields, usesWaistSizes } = productAction;
+    setActionError("");
+    setActionPending(true);
+    try {
+      if (type === "delete") {
         await deleteFromDb(id);
-        setProducts((current) => current.filter((item) => item._id !== id));
-        updateCatalog((current) => current.filter((item) => item._id !== id));
+        const remove = (current) => current.filter((item) => item._id !== id);
+        setProducts(remove);
+        updateCatalog(remove);
         toast.success("Product removed from the catalog.");
-      } catch (err) {
-        toast.error("The product could not be removed.");
+      } else {
+        const { lengths, ...details } = fields;
+        const sizes = splitSizes(details.sizes);
+        const { data } = await saveToDb(id, {
+          ...details,
+          price: Number(details.price),
+          sizes,
+          ...(usesWaistSizes && { waistSizes: sizes, lengths: splitSizes(lengths) }),
+        });
+        const replace = (current) => current.map((item) => item._id === id ? data : item);
+        setProducts(replace);
+        updateCatalog(replace);
+        toast.success("Product updated.");
       }
+      setProductAction(null);
+    } catch (error) {
+      setActionError(error.response?.data?.message || "The product change could not be saved.");
+    } finally {
+      setActionPending(false);
     }
+  };
+
+  const changeEditField = ({ target: { name, value } }) => {
+    setActionError("");
+    setProductAction((current) => ({ ...current, fields: { ...current.fields, [name]: value } }));
   };
 
   const updateProduct = ({ target: { name, value } }) => {
@@ -115,6 +165,14 @@ const handleSubmit = async (e) => {
         SYNCING ADMIN CENTER...
       </div>
     );
+
+  const stats = [
+    ["Registry total", `${products.length} ITEMS`],
+    ["Total orders", orders?.length],
+    ["Orders received", orders?.filter(({ status }) => status === "Pending" || status === "Confirmed").length],
+    ["Orders dispatched", orders?.filter(({ status }) => status === "Shipped").length],
+    ["Orders delivered", orders?.filter(({ status }) => status === "Delivered").length],
+  ];
 
   return (
     <div className="min-h-screen bg-shop-page text-shop-ink px-4 pb-10 pt-28 sm:px-8 font-['Inter']">
@@ -130,16 +188,16 @@ const handleSubmit = async (e) => {
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        <div className="bg-shop-panel rounded-lg p-6 border border-shop-line">
-          <p className="text-shop-muted text-xs tracking-[0.2em] mb-1">
-            REGISTRY TOTAL
-          </p>
-          <p className="text-2xl font-bold">{products.length} ITEMS</p>
-        </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-12">
+        {stats.map(([label, value]) => (
+          <div key={label} className="bg-shop-panel rounded-lg p-6 border border-shop-line">
+            <p className="text-shop-muted text-xs uppercase tracking-[0.2em] mb-1">{label}</p>
+            <p className="text-2xl font-bold">{value ?? "—"}</p>
+          </div>
+        ))}
       </div>
 
-      <OrderList canManage />
+      <OrderList canManage onOrdersChange={setOrders} />
 
       <section className="bg-shop-panel rounded-lg rounded-lg border border-shop-line p-5 sm:p-8 mb-12">
         <h2 className="text-xs font-black tracking-[0.4em] mb-8 text-shop-muted">
@@ -188,29 +246,52 @@ const handleSubmit = async (e) => {
 
       <div className="space-y-2">
         {products.map((p) => (
-          <div
-            key={p._id}
-            className="flex items-center justify-between bg-shop-panel rounded-lg p-4 border border-shop-line group"
-          >
-            <div className="flex items-center gap-4">
-              <img
-                src={p.image}
-                alt=""
-                className="w-12 h-12 object-cover border border-shop-line"
-              />
-              <div>
-                <p className="text-sm font-bold">{p.name}</p>
-                <p className="text-xs text-shop-muted uppercase">
-                  {p.fit} | {p.sizes?.join(", ")}
-                </p>
+          <div key={p._id} className="bg-shop-panel rounded-lg p-4 border border-shop-line">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <img
+                  src={p.image}
+                  alt=""
+                  className="w-12 h-12 object-cover border border-shop-line"
+                />
+                <div>
+                  <p className="text-sm font-bold">{p.name}</p>
+                  <p className="text-xs text-shop-muted uppercase">
+                    {p.fit} | {p.sizes?.join(", ")}
+                  </p>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <button type="button" disabled={actionPending} className={rowButton} onClick={() => openProductAction("edit", p)}>Edit</button>
+                <button type="button" disabled={actionPending} className={rowButton} onClick={() => openProductAction("delete", p)}>Delete</button>
               </div>
             </div>
-            <button
-              onClick={() => terminateProduct(p._id)}
-              className="text-xs font-bold rounded-md border border-shop-line px-3 py-2 text-shop-ink hover:bg-shop-raised"
-            >
-              TERMINATE
-            </button>
+            {productAction?.product._id === p._id && (
+              <form onSubmit={submitProductAction} className="denim-form mt-4 rounded-md border border-shop-line bg-shop-raised p-4">
+                {productAction.type === "edit" ? (
+                  <>
+                    <h3 className="mb-4 text-sm font-bold">Edit {p.name}</h3>
+                    <fieldset disabled={actionPending} className="grid gap-4 sm:grid-cols-2">
+                      <FormField required name="name" label="Product name" value={productAction.fields.name} onChange={changeEditField} />
+                      <FormField required type="number" min="0" step="any" name="price" label="Price" value={productAction.fields.price} onChange={changeEditField} />
+                      <FormField required={productAction.usesWaistSizes} name="sizes" label={productAction.usesWaistSizes ? "Waist sizes" : "Sizes"} value={productAction.fields.sizes} onChange={changeEditField} />
+                      {productAction.usesWaistSizes && <FormField required name="lengths" label="Lengths" value={productAction.fields.lengths} onChange={changeEditField} />}
+                      <FormField required name="fit" label="Fit" value={productAction.fields.fit} onChange={changeEditField} />
+                      <FormField required name="image" label="Image URL" value={productAction.fields.image} onChange={changeEditField} />
+                    </fieldset>
+                  </>
+                ) : (
+                  <h3 className="text-sm font-bold">Delete {p.name}?</h3>
+                )}
+                {actionError && <p role="alert" className="denim-field-error mt-3">{actionError}</p>}
+                <div className="mt-4 flex gap-2">
+                  <button type="submit" disabled={actionPending} className={rowButton}>
+                    {productAction.type === "delete" ? "Confirm delete" : "Save changes"}
+                  </button>
+                  <button type="button" disabled={actionPending} className={rowButton} onClick={() => setProductAction(null)}>Cancel</button>
+                </div>
+              </form>
+            )}
           </div>
         ))}
       </div>

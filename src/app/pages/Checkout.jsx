@@ -3,12 +3,10 @@ import { CheckCircle2 } from "lucide-react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { toast } from "sonner";
 import { placeOrder } from "../../api/orders";
-import orderRules from "../../../denim-hub-server/utils/orderRules.js";
+import { paymentMethod } from "../../../denim-hub-server/utils/orderRules.mjs";
 import FormField from "../components/FormField";
 import { calculateCartTotals, useCart } from "../context/CartContext";
 import { useUser } from "../context/Usercontext";
-
-const { paymentMethod } = orderRules;
 
 export default function Checkout() {
   const { cartItems, clearCart, totalItems, totalPrice: subtotal } = useCart();
