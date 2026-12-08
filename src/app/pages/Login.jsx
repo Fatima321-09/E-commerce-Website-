@@ -190,7 +190,7 @@ export default function Login() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full rounded-md bg-shop-primary py-4 text-xs font-black uppercase tracking-widest transition-colors hover:bg-shop-panel hover:text-shop-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-primary disabled:cursor-wait disabled:opacity-60"
+            className="shop-button w-full rounded-md py-4 text-xs font-black uppercase tracking-widest transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-shop-primary disabled:cursor-wait disabled:opacity-60"
           >
             {isSubmitting ? (isLogin ? "Logging in..." : "Creating account...") : submitLabel}
           </button>

@@ -34,14 +34,75 @@ body {
   --denim-focus: var(--color-shop-muted);
 }
 
-.denim-app :is(a, button):is(.shop-button, .bg-shop-primary) {
-  background: var(--color-shop-primary);
-  color: var(--color-shop-on-primary);
+.denim-app {
+  --shop-action-bg: #f1f4f8;
+  --shop-action-ink: #141e2a;
 }
 
-.denim-app :is(a, button):is(.shop-button, .bg-shop-primary):hover {
-  background: var(--color-shop-primary);
-  box-shadow: 0 0 0 1px var(--color-shop-muted);
+.denim-app .shop-button {
+  background: var(--shop-action-bg);
+  color: var(--shop-action-ink);
+}
+
+.denim-app .shop-button:hover:not(:disabled) {
+  background: #dce5ee;
+}
+
+.denim-app .shop-button-danger {
+  background: #a92b37;
+  color: #fff;
+  border-color: transparent;
+}
+
+.denim-app .shop-button-danger:hover:not(:disabled) {
+  background: #8f2430;
+}
+
+.denim-app .shop-button-outline {
+  border: 1px solid var(--color-shop-muted);
+  color: var(--color-shop-ink);
+}
+
+.denim-app .shop-button-outline:hover:not(:disabled) {
+  background: var(--color-shop-raised);
+}
+
+.order-status {
+  --status-background: var(--color-shop-raised);
+  --status-text: var(--color-shop-ink);
+  background-color: var(--status-background);
+  color: var(--status-text);
+  border-radius: 9999px;
+}
+
+.order-status[data-status="Pending"] {
+  --status-background: #f4c66a;
+  --status-text: #382600;
+}
+
+.order-status[data-status="Confirmed"] {
+  --status-background: #225790;
+  --status-text: #fff;
+}
+
+.order-status[data-status="Shipped"] {
+  --status-background: #69409a;
+  --status-text: #fff;
+}
+
+.order-status[data-status="Delivered"] {
+  --status-background: #216747;
+  --status-text: #fff;
+}
+
+.order-status[data-status="Cancelled"] {
+  --status-background: #a92b37;
+  --status-text: #fff;
+}
+
+.order-status option {
+  background-color: var(--color-shop-panel);
+  color: var(--color-shop-ink);
 }
 
 .shop-badge {
@@ -97,6 +158,16 @@ body {
   line-height: 1.4;
   letter-spacing: normal;
   text-transform: none;
+}
+
+.denim-app .denim-form select.order-status {
+  border: 0;
+  border-radius: 9999px;
+  background-color: var(--status-background);
+  color: var(--status-text);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
 }
 
 .denim-app .denim-form input.denim-password {

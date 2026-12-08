@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { Package } from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { fetchMyOrders, fetchOrders, updateOrderStatus } from "../../api/orders";
 import orderRules from "../../../denim-hub-server/utils/orderRules.js";
@@ -59,9 +61,15 @@ export default function OrderList({ canManage = false, onOrdersChange }) {
           </button>
         </div>
       ) : !orders?.length ? (
-        <p className="rounded-lg border border-shop-line bg-shop-panel p-5 text-sm text-shop-muted">
-          {canManage ? "No orders have been placed yet." : "You haven’t placed an order yet."}
-        </p>
+        <div className="rounded-lg border border-shop-line bg-shop-panel p-5 text-center text-sm text-shop-muted">
+          <Package className="mx-auto mb-3 size-8" aria-hidden="true" />
+          <p>No orders yet.</p>
+          {!canManage && (
+            <Link to="/shop" className="shop-button mt-4 inline-flex rounded-md px-5 py-3 font-semibold">
+              Browse the shop
+            </Link>
+          )}
+        </div>
       ) : (
         <div className="space-y-4">
           {orders.map((order) => (
@@ -78,6 +86,8 @@ export default function OrderList({ canManage = false, onOrdersChange }) {
                     <span className="mb-1 block text-shop-muted">Status</span>
                     <select
                       aria-label={`Status for order ${order._id}`}
+                      className="order-status"
+                      data-status={order.status}
                       value={order.status}
                       disabled={pendingIds.includes(order._id)}
                       onChange={(event) => changeStatus(order._id, event.target.value)}
@@ -86,7 +96,7 @@ export default function OrderList({ canManage = false, onOrdersChange }) {
                     </select>
                   </label>
                 ) : (
-                  <span className="rounded-md border border-shop-line bg-shop-raised px-3 py-1 text-xs font-semibold">{order.status}</span>
+                  <span className="order-status px-3 py-1 text-xs font-semibold" data-status={order.status}>{order.status}</span>
                 )}
               </div>
               {canManage && (

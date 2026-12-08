@@ -25,8 +25,8 @@ export default function NotFound() {
       </p>
       <Link
         to="/"
-        className="inline-flex items-center gap-3 text-shop-ink px-10 py-4 text-xs tracking-widest"
-        style={{ backgroundColor: "var(--color-shop-primary)", color: "#ffffff", fontWeight: 700 }}
+        className="shop-button inline-flex items-center gap-3 px-10 py-4 text-xs tracking-widest"
+        style={{ fontWeight: 700 }}
       >
         BACK TO HOME <ArrowRight className="w-4 h-4" />
       </Link>

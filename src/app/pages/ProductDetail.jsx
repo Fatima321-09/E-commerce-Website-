@@ -346,15 +346,13 @@ export default function ProductDetail() {
                 {/* Add to Cart */}
                 <button
                   onClick={handleAddToCart}
-                  className="flex-1 flex items-center justify-center gap-3 text-shop-ink text-xs tracking-widest h-14 transition-all"
+                  className={`flex-1 flex items-center justify-center gap-3 text-xs tracking-widest h-14 transition-all ${isReadyToAdd || addedToCart ? "shop-button" : "bg-shop-line text-shop-ink"}`}
                   style={{
-                    backgroundColor: isReadyToAdd || addedToCart ? "var(--color-shop-primary)" : "var(--color-shop-line)",
-                    color: isReadyToAdd || addedToCart ? "var(--color-shop-on-primary)" : "var(--color-shop-ink)",
                     cursor: isReadyToAdd ? "pointer" : "not-allowed",
                     fontWeight: 700,
                   }}
                 >
-                  <ShoppingBag className="w-4 h-4" />
+                  <ShoppingBag className="w-4 h-4" aria-hidden="true" />
                   {addedToCart ? "ADDED TO CART ✓" : "ADD TO CART"}
                 </button>
 

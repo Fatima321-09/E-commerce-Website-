@@ -17,7 +17,7 @@ export default function Wishlist() {
         <div className="mt-8 rounded-xl border border-shop-line bg-shop-panel px-6 py-16 text-center">
           <Heart className="mx-auto mb-4 size-9 text-shop-ink" aria-hidden="true" />
           <p className="mb-6 text-shop-muted">Your wishlist is empty.</p>
-          <Link to="/shop" className="inline-flex rounded-md bg-shop-primary px-5 py-3 font-semibold text-shop-ink hover:bg-shop-primary">
+          <Link to="/shop" className="shop-button inline-flex rounded-md px-5 py-3 font-semibold">
             Browse the shop
           </Link>
         </div>

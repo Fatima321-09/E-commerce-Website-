@@ -106,8 +106,8 @@ export function HeroSection() {
           >
             <Link
               to="/shop"
-              className="inline-flex items-center gap-3 text-white px-10 py-4 text-xs tracking-widest transition-all hover:gap-5"
-              style={{ backgroundColor: "#315e97", fontWeight: 700 }}
+              className="shop-button inline-flex items-center gap-3 px-10 py-4 text-xs tracking-widest transition-all hover:gap-5"
+              style={{ fontWeight: 700 }}
             >
               SHOP NOW
               <ArrowRight className="w-4 h-4" />

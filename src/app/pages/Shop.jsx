@@ -6,6 +6,7 @@ import {
   X,
   Grid3X3,
   LayoutList,
+  PackageSearch,
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ProductCard } from "../components/ProductCard";
@@ -355,6 +356,7 @@ export default function Shop() {
           <div className="flex-1">
             {filtered.length === 0 ? (
               <div className="text-center py-24">
+                <PackageSearch className="mx-auto mb-3 size-8 text-shop-muted" aria-hidden="true" />
                 <p className="text-shop-muted text-sm tracking-widest">
                   {loadFailed
                     ? "The catalog couldn't load. Refresh to try again."

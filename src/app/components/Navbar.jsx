@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDown, Search, Heart, ShoppingBag, User, Menu, X } from "lucide-react";
+import { ChevronDown, Search, Heart, ShoppingBag, User, Menu, X, LogOut } from "lucide-react";
 import { useCatalog } from "../context/CatalogContext";
 import { catalogOptions, catalogView } from "../data/catalog";
 import CatalogSearch from "./CatalogSearch";
@@ -191,8 +191,9 @@ export default function Navbar() {
                 <div className="navbar-flyout absolute top-full right-0 hidden group-hover/user:block group-focus-within/user:block bg-shop-raised text-shop-ink border border-shop-line p-2 min-w-[120px] rounded-lg shadow-lg">
                   <button
                     onClick={logout}
-                    className="rounded-md px-2 py-1 text-sm font-semibold w-full text-left hover:bg-shop-page"
+                    className="flex items-center gap-2 rounded-md px-2 py-1 text-sm font-semibold w-full text-left hover:bg-shop-page"
                   >
+                    <LogOut className="size-4 shrink-0" aria-hidden="true" />
                     Sign out
                   </button>
                 </div>

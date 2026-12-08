@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Box, Check, CircleCheck, Inbox, List, Pencil, Plus, Trash2, Truck, X } from "lucide-react";
 import FormField from "../components/FormField";
 import OrderList from "../components/OrderList";
 import { toast } from "sonner";
@@ -9,9 +10,8 @@ import {
   deleteProduct as deleteFromDb,
 } from "../../api/productAp"; // API helpers
 import { useCatalog } from "../context/CatalogContext";
-import { useUser } from "../context/Usercontext";
 
-const rowButton = "text-xs font-bold rounded-md border border-shop-line px-3 py-2 text-shop-ink hover:bg-shop-raised disabled:opacity-50";
+const rowButton = "inline-flex items-center gap-2 text-xs font-bold rounded-md border border-transparent px-3 py-2 transition-colors disabled:opacity-50";
 const splitSizes = (value) => value.split(",").map((size) => size.trim()).filter(Boolean);
 
 export default function AdminDashboard() {
@@ -22,7 +22,6 @@ export default function AdminDashboard() {
   const [actionError, setActionError] = useState("");
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(true);
-  const { logout } = useUser();
   const { setProducts: updateCatalog } = useCatalog();
   const [newProduct, setNewProduct] = useState({
     name: "",
@@ -167,11 +166,11 @@ const handleSubmit = async (e) => {
     );
 
   const stats = [
-    ["Registry total", `${products.length} ITEMS`],
-    ["Total orders", orders?.length],
-    ["Orders received", orders?.filter(({ status }) => status === "Pending" || status === "Confirmed").length],
-    ["Orders dispatched", orders?.filter(({ status }) => status === "Shipped").length],
-    ["Orders delivered", orders?.filter(({ status }) => status === "Delivered").length],
+    [Box, "Registry total", `${products.length} ITEMS`],
+    [List, "Total orders", orders?.length],
+    [Inbox, "Orders received", orders?.filter(({ status }) => status === "Pending" || status === "Confirmed").length],
+    [Truck, "Orders dispatched", orders?.filter(({ status }) => status === "Shipped").length],
+    [CircleCheck, "Orders delivered", orders?.filter(({ status }) => status === "Delivered").length],
   ];
 
   return (
@@ -180,18 +179,15 @@ const handleSubmit = async (e) => {
         <h1 className="text-4xl font-black italic border-b-2 border-shop-primary inline-block">
           ADMIN DASHBOARD
         </h1>
-        <button
-          onClick={logout}
-          className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all"
-        >
-          LOGOUT
-        </button>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-12">
-        {stats.map(([label, value]) => (
+        {stats.map(([Icon, label, value]) => (
           <div key={label} className="bg-shop-panel rounded-lg p-6 border border-shop-line">
-            <p className="text-shop-muted text-xs uppercase tracking-[0.2em] mb-1">{label}</p>
+            <p className="flex items-center gap-2 text-shop-muted text-xs uppercase tracking-[0.2em] mb-1">
+              <Icon className="size-4 shrink-0" aria-hidden="true" />
+              {label}
+            </p>
             <p className="text-2xl font-bold">{value ?? "—"}</p>
           </div>
         ))}
@@ -237,14 +233,21 @@ const handleSubmit = async (e) => {
 
           {/* THE CENTERED POCKET BUTTON: Below both but between them */}
           <div className="md:col-span-2 flex justify-center -mt-2">
-            <button className="w-full md:w-1/3 bg-shop-primary py-4 text-xs font-black tracking-[0.3em] hover:bg-shop-panel hover:text-shop-ink transition-all">
-              UPLOAD TO CATALOG
+            <button className="shop-button inline-flex w-full items-center justify-center gap-2 py-4 text-xs font-black tracking-[0.3em] transition-colors md:w-1/3">
+              <Plus className="size-4 shrink-0" aria-hidden="true" />
+              ADD PRODUCT
             </button>
           </div>
         </form>
       </section>
 
       <div className="space-y-2">
+        {products.length === 0 && (
+          <div className="rounded-lg border border-shop-line bg-shop-panel p-5 text-center text-sm text-shop-muted">
+            <Box className="mx-auto mb-3 size-8" aria-hidden="true" />
+            <p>No products to display.</p>
+          </div>
+        )}
         {products.map((p) => (
           <div key={p._id} className="bg-shop-panel rounded-lg p-4 border border-shop-line">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -262,8 +265,12 @@ const handleSubmit = async (e) => {
                 </div>
               </div>
               <div className="flex gap-2">
-                <button type="button" disabled={actionPending} className={rowButton} onClick={() => openProductAction("edit", p)}>Edit</button>
-                <button type="button" disabled={actionPending} className={rowButton} onClick={() => openProductAction("delete", p)}>Delete</button>
+                <button type="button" disabled={actionPending} className={`${rowButton} shop-button-outline`} onClick={() => openProductAction("edit", p)}>
+                  <Pencil className="size-4 shrink-0" aria-hidden="true" />
+                  Edit</button>
+                <button type="button" disabled={actionPending} className={`${rowButton} shop-button-danger`} onClick={() => openProductAction("delete", p)}>
+                  <Trash2 className="size-4 shrink-0" aria-hidden="true" />
+                  Delete</button>
               </div>
             </div>
             {productAction?.product._id === p._id && (
@@ -285,10 +292,13 @@ const handleSubmit = async (e) => {
                 )}
                 {actionError && <p role="alert" className="denim-field-error mt-3">{actionError}</p>}
                 <div className="mt-4 flex gap-2">
-                  <button type="submit" disabled={actionPending} className={rowButton}>
+                  <button type="submit" disabled={actionPending} className={`${rowButton} ${productAction.type === "delete" ? "shop-button-danger" : "shop-button"}`}>
+                    {productAction.type === "delete" ? <Trash2 className="size-4 shrink-0" aria-hidden="true" /> : <Check className="size-4 shrink-0" aria-hidden="true" />}
                     {productAction.type === "delete" ? "Confirm delete" : "Save changes"}
                   </button>
-                  <button type="button" disabled={actionPending} className={rowButton} onClick={() => setProductAction(null)}>Cancel</button>
+                  <button type="button" disabled={actionPending} className={`${rowButton} shop-button-outline`} onClick={() => setProductAction(null)}>
+                    <X className="size-4 shrink-0" aria-hidden="true" />
+                    Cancel</button>
                 </div>
               </form>
             )}

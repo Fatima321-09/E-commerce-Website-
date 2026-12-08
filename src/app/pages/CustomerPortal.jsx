@@ -1,10 +1,11 @@
 import React, { useState } from "react";
+import { Check, MapPin, Package, Pencil, User, X } from "lucide-react";
 import { toast } from "sonner";
 import OrderList from "../components/OrderList";
 import { useUser } from "../context/Usercontext";
 
 export default function CustomerPortal() {
-  const { user, logout } = useUser();
+  const { user } = useUser();
 
   const [activeTab, setActiveTab] = useState("orders");
   const [isEditing, setIsEditing] = useState(false);
@@ -26,7 +27,6 @@ export default function CustomerPortal() {
   return (
     <div className="min-h-screen bg-shop-page text-shop-ink px-4 pb-10 pt-28 sm:px-8">
       <div className="max-w-5xl mx-auto">
-        {/* Header with logout */}
         <header className="mb-12 flex items-start justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tighter italic">
@@ -39,12 +39,6 @@ export default function CustomerPortal() {
               {user?.email}
             </p>
           </div>
-          <button
-            onClick={logout}
-            className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all mt-2"
-          >
-            LOGOUT 
-          </button>
         </header>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
@@ -52,32 +46,35 @@ export default function CustomerPortal() {
           <aside className="lg:col-span-1 space-y-2">
             <button
               onClick={() => setActiveTab("orders")}
-              className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
+              className={`flex w-full items-center gap-2 text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "orders"
                   ? "bg-shop-primary text-shop-on-primary"
                   : "border border-shop-line hover:border-shop-line"
               }`}
             >
+              <Package className="size-4 shrink-0" aria-hidden="true" />
               MY ORDERS
             </button>
             <button
               onClick={() => setActiveTab("shipping")}
-              className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
+              className={`flex w-full items-center gap-2 text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "shipping"
                   ? "bg-shop-primary text-shop-on-primary"
                   : "border border-shop-line hover:border-shop-line"
               }`}
             >
+              <MapPin className="size-4 shrink-0" aria-hidden="true" />
               SHIPPING REGISTRY
             </button>
             <button
               onClick={() => setActiveTab("account")}
-              className={`w-full text-left p-3 text-xs font-black tracking-widest transition-all ${
+              className={`flex w-full items-center gap-2 text-left p-3 text-xs font-black tracking-widest transition-all ${
                 activeTab === "account"
                   ? "bg-shop-primary text-shop-on-primary"
                   : "border border-shop-line hover:border-shop-line"
               }`}
             >
+              <User className="size-4 shrink-0" aria-hidden="true" />
               ACCOUNT DETAILS
             </button>
           </aside>
@@ -139,15 +136,17 @@ export default function CustomerPortal() {
                       onClick={() =>
                         isEditing ? handleSave() : setIsEditing(true)
                       }
-                      className="shop-button rounded-md px-6 py-2 text-xs font-black tracking-widest transition-colors"
+                      className={`inline-flex items-center gap-2 rounded-md px-6 py-2 text-xs font-black tracking-widest transition-colors ${isEditing ? "shop-button" : "shop-button-outline"}`}
                     >
+                      {isEditing ? <Check className="size-4 shrink-0" aria-hidden="true" /> : <Pencil className="size-4 shrink-0" aria-hidden="true" />}
                       {isEditing ? "SAVE REGISTRY" : "EDIT ADDRESS"}
                     </button>
                     {isEditing && (
                       <button
                         onClick={() => setIsEditing(false)}
-                        className="text-xs font-black tracking-widest px-6 py-2 border border-shop-line"
+                        className="shop-button-outline inline-flex items-center gap-2 rounded-md px-6 py-2 text-xs font-black tracking-widest"
                       >
+                        <X className="size-4 shrink-0" aria-hidden="true" />
                         CANCEL
                       </button>
                     )}
@@ -181,14 +180,6 @@ export default function CustomerPortal() {
                     <p className="text-sm font-bold">
                       {user?.role?.toUpperCase()}
                     </p>
-                  </div>
-                  <div className="pt-4 border-t border-shop-line">
-                    <button
-                      onClick={logout}
-                      className="text-xs font-black tracking-[0.3em] border border-shop-line px-6 py-3 hover:border-shop-primary hover:text-shop-ink transition-all"
-                    >
-                      LOGOUT
-                    </button>
                   </div>
                 </div>
               </section>

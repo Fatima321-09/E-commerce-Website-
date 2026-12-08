@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, Eye } from "lucide-react";
+import { Heart, Eye, ShoppingBag } from "lucide-react";
 import { useWishlist } from "../context/WishlistContext";
 
 export function ProductCard({ product }) {
@@ -70,6 +70,7 @@ export function ProductCard({ product }) {
             >
               <Heart
                 className="w-4 h-4"
+                aria-hidden="true"
                 style={{ color: isWished ? "var(--color-shop-stitch)" : "var(--color-shop-ink)" }}
                 fill={isWished ? "var(--color-shop-stitch)" : "none"}
               />
@@ -89,7 +90,7 @@ export function ProductCard({ product }) {
 
           {/* Quick Add */}
           <div
-            className={`pointer-events-none absolute bottom-0 left-0 right-0 z-20 flex items-center justify-center bg-shop-page py-4 transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
+            className={`pointer-events-none absolute bottom-0 left-0 right-0 z-20 flex items-center justify-center bg-shop-page py-2 transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 ${
               isHovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             }`}
           >
@@ -98,9 +99,10 @@ export function ProductCard({ product }) {
                 e.preventDefault();
                 navigate(productPath);
               }}
-              className={`text-shop-ink text-xs tracking-widest hover:text-shop-muted transition-colors group-focus-within:pointer-events-auto ${isHovered ? "pointer-events-auto" : ""}`}
+              className={`shop-button inline-flex items-center gap-2 px-3 py-2 text-xs tracking-widest transition-colors group-focus-within:pointer-events-auto ${isHovered ? "pointer-events-auto" : ""}`}
               style={{ fontWeight: 700 }}
             >
+              <ShoppingBag className="size-4 shrink-0" aria-hidden="true" />
               QUICK ADD
             </button>
           </div>

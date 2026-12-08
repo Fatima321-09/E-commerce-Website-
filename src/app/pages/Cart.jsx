@@ -66,8 +66,8 @@ export default function Cart() {
           <div className="flex flex-wrap gap-4 justify-center">
             <Link
               to="/shop"
-              className="inline-flex items-center gap-3 text-shop-ink px-10 py-4 text-xs tracking-widest"
-              style={{ backgroundColor: "var(--color-shop-primary)", color: "#ffffff", fontWeight: 700 }}
+              className="shop-button inline-flex items-center gap-3 px-10 py-4 text-xs tracking-widest"
+              style={{ fontWeight: 700 }}
             >
               CONTINUE SHOPPING <ArrowRight className="w-4 h-4" />
             </Link>
@@ -136,23 +136,19 @@ export default function Cart() {
             animate={{ opacity: 1, y: 0 }}
             className="flex flex-col items-center justify-center py-32 text-center"
           >
-            <ShoppingBag className="w-16 h-16 text-shop-muted mb-6" />
+            <ShoppingBag className="w-16 h-16 text-shop-muted mb-6" aria-hidden="true" />
             <h2
-              className="text-shop-ink uppercase mb-4"
+              className="text-shop-ink uppercase mb-10"
               style={{ fontSize: "clamp(1.5rem, 3vw, 2rem)", fontWeight: 900 }}
             >
               YOUR CART IS EMPTY
             </h2>
-            <p className="text-shop-muted text-sm max-w-sm mb-10 leading-relaxed">
-              Looks like you haven't added anything yet. Explore our collection
-              and find your perfect pair.
-            </p>
             <Link
               to="/shop"
-              className="inline-flex items-center gap-3 text-shop-ink px-10 py-4 text-xs tracking-widest hover:gap-5 transition-all"
-              style={{ backgroundColor: "var(--color-shop-primary)", color: "#ffffff", fontWeight: 700 }}
+              className="shop-button inline-flex items-center gap-3 px-10 py-4 text-xs tracking-widest hover:gap-5 transition-all"
+              style={{ fontWeight: 700 }}
             >
-              EXPLORE THE COLLECTION <ArrowRight className="w-4 h-4" />
+              BROWSE THE SHOP <ArrowRight className="w-4 h-4" />
             </Link>
           </motion.div>
         ) : (
@@ -284,9 +280,9 @@ export default function Cart() {
                     <button
                       aria-label={`Remove ${item.product.name}`}
                       onClick={() => removeFromCart(item.product._id || item.product.id, item.size)}
-                      className="text-shop-muted hover:text-shop-muted transition-colors justify-self-end"
+                      className="shop-button-danger rounded-md p-2 transition-colors justify-self-end"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4" aria-hidden="true" />
                     </button>
                   </motion.div>
                 ))}
@@ -446,8 +442,8 @@ export default function Cart() {
 
                 <button
                   onClick={handleCheckout}
-                  className="w-full flex items-center justify-center gap-3 text-shop-ink py-5 text-xs tracking-widest transition-all hover:gap-5"
-                  style={{ backgroundColor: "var(--color-shop-primary)", color: "#ffffff", fontWeight: 900 }}
+                  className="shop-button w-full flex items-center justify-center gap-3 py-5 text-xs tracking-widest transition-all hover:gap-5"
+                  style={{ fontWeight: 900 }}
                 >
                   PROCEED TO CHECKOUT <ArrowRight className="w-4 h-4" />
                 </button>
